@@ -1278,6 +1278,9 @@
       firebaseReady = !!(firebaseConfig.apiKey && firebaseConfig.apiKey.indexOf('PASTE_') !== 0 && firebaseConfig.projectId && firebaseConfig.projectId.indexOf('PASTE_') !== 0 && firebaseConfig.appId && firebaseConfig.appId.indexOf('PASTE_') !== 0 && window.firebase);
       if (firebaseReady) { firebase.initializeApp(firebaseConfig); auth = firebase.auth(); db = firebase.firestore(); }
     } catch (e) { console.error('Geetech Firebase setup:', e); firebaseReady = false; }
+    // Share the initialized Firestore instance with the storefront catalogue script.
+    window.geetechDb = db;
+    window.geetechFirebaseReady = firebaseReady;
 
     var CART_KEY = 'geetech_za_cart_v1';
     var cart = [];
@@ -1859,7 +1862,8 @@
             '<div class="text-[10px] uppercase tracking-wider text-zinc-400 font-bold">' + (hasPrice ? (p.label || "Price") : "Pricing & Availability") + '</div>' +
             '<div class="font-display font-extrabold ' + (hasPrice ? "text-2xl sm:text-3xl text-white" : "text-xl text-amber-400") + ' mt-0.5">' + (hasPrice ? p.price : "Ask for price") + '</div>' +
             '<div class="mt-4 space-y-2">' +
-              (hasPrice ? '<button type="button" class="gt-add-cart block w-full text-center bg-amber-500 hover:bg-amber-400 text-zinc-950 font-bold py-3 rounded-xl text-xs sm:text-sm transition" data-model="' + p.model.replace(/"/g, '&quot;') + '" data-spec="' + p.spec.replace(/"/g, '&quot;') + '" data-price="' + p.price + '" data-image="' + (p.img || '') + '">Add to Cart</button>' : '') +
+              (p.stockQty !== undefined && p.stockQty !== null ? '<p class="text-xs mb-2 ' + (p.stockQty > 0 ? 'text-emerald-300' : 'text-red-300') + '">' + (p.stockQty > 0 ? (p.stockQty + ' in stock') : 'Out of stock') + '</p>' : '') +
+              (hasPrice && !(p.stockQty !== undefined && p.stockQty !== null && p.stockQty < 1) ? '<button type="button" class="gt-add-cart block w-full text-center bg-amber-500 hover:bg-amber-400 text-zinc-950 font-bold py-3 rounded-xl text-xs sm:text-sm transition" data-model="' + p.model.replace(/"/g, '&quot;') + '" data-spec="' + p.spec.replace(/"/g, '&quot;') + '" data-price="' + p.price + '" data-image="' + (p.img || '') + '">Add to Cart</button>' : (hasPrice ? '<button type="button" disabled class="block w-full text-center bg-zinc-700 text-zinc-400 font-bold py-3 rounded-xl text-xs sm:text-sm cursor-not-allowed">Out of Stock</button>' : '')) +
               '<a href="' + waLink(msg) + '" target="_blank" rel="noopener" class="block w-full text-center bg-[#18181c] hover:bg-white/10 border border-white/15 text-white font-semibold py-2.5 rounded-xl text-xs sm:text-sm transition">' +
                 (hasPrice ? "Ask on WhatsApp" : "Get Price on WhatsApp") +
               '</a>' +
@@ -1944,6 +1948,68 @@
       }
 
       renderCatalog();
+
+      // 5A. Live Firestore inventory. Keep the original catalogue as a fallback,
+      // and merge admin-managed products over it so existing listings remain visible.
+      var staticProducts = PRODUCTS.slice();
+      function catalogText(value) {
+        return String(value == null ? "" : value).replace(/[&<>\"']/g, function (ch) {
+          return {"&":"&amp;", "<":"&lt;", ">":"&gt;", "\"":"&quot;", "'":"&#39;"}[ch];
+        });
+      }
+      function productKey(p) {
+        return [p.cond || "pre-owned", p.model || "", p.spec || ""].join("|").toLowerCase();
+      }
+      function mapFirestoreProduct(doc) {
+        var d = doc.data() || {};
+        var cond = d.cond || d.type || "pre-owned";
+        if (cond !== "brand-new" && cond !== "pre-owned") return null;
+        if (d.active === false) return null;
+        var rawPrice = d.price == null ? "" : String(d.price);
+        var stock = d.stockQty == null ? null : Math.max(0, Number(d.stockQty) || 0);
+        var img = String(d.img || "");
+        if (img && !/^(https?:\/\/|\/|\.\.?\/)/i.test(img)) img = "";
+        var yoco = String(d.yoco || "");
+        if (yoco && !/^https:\/\//i.test(yoco)) yoco = "";
+        return {
+          cond: cond,
+          featured: d.featured === true,
+          model: catalogText(d.model || "iPhone"),
+          spec: catalogText(d.spec || "Storage / specifications not specified"),
+          badge: catalogText(d.badge || (cond === "brand-new" ? "Brand New" : "Pre-Owned")),
+          img: catalogText(img),
+          shape: ["single", "diag", "pill"].indexOf(d.shape) >= 0 ? d.shape : "single",
+          c: Array.isArray(d.c) && d.c.length >= 2 && d.c.slice(0,2).every(function(x){return /^#[0-9a-f]{6}$/i.test(String(x));}) ? d.c.slice(0,2) : ["#d4d4d8", "#71717a"],
+          desc: catalogText(d.desc || d.description || "Contact Geetech ZA for more details."),
+          points: Array.isArray(d.points) ? d.points.map(catalogText) : [],
+          price: catalogText(rawPrice),
+          label: catalogText(d.label || "Price"),
+          yoco: yoco,
+          stockQty: stock,
+          firestoreId: doc.id
+        };
+      }
+      if (window.geetechFirebaseReady && window.geetechDb) {
+        window.geetechDb.collection("products").onSnapshot(function (snapshot) {
+          var liveProducts = [];
+          snapshot.forEach(function (doc) {
+            var product = mapFirestoreProduct(doc);
+            if (product) liveProducts.push(product);
+          });
+          var merged = staticProducts.slice();
+          liveProducts.forEach(function (live) {
+            var key = productKey(live);
+            var existingIndex = merged.findIndex(function (item) { return productKey(item) === key; });
+            if (existingIndex >= 0) merged[existingIndex] = live;
+            else merged.push(live);
+          });
+          PRODUCTS = merged;
+          renderCatalog();
+        }, function (error) {
+          console.error("Geetech live inventory could not be loaded:", error);
+          // The original hard-coded catalogue remains available if Firestore is unreachable.
+        });
+      }
 
       // 6. Mega-Menu, Geetech Drive Dropdown & Mobile Drawer Controls
       var megaTrigger = document.getElementById("megaTrigger");
