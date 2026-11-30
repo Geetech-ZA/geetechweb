@@ -1958,8 +1958,11 @@
         });
       }
       function productKey(p) {
-        return [p.cond || "pre-owned", p.model || "", p.spec || ""].join("|").toLowerCase();
-      }
+  return [
+    (p.cond || "pre-owned").trim().toLowerCase(),
+    (p.model || "").trim().toLowerCase()
+  ].join("|");
+}
       function mapFirestoreProduct(doc) {
         var d = doc.data() || {};
         var cond = d.cond || d.type || "pre-owned";
