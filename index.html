@@ -714,6 +714,17 @@
       </div>
     </section>
 
+    <!-- HOMEPAGE SPECIALS: populated live from Firestore -->
+    <section id="homepageSpecials" class="hidden py-14 sm:py-18 bg-[#09090b] border-b border-amber-500/20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-wrap items-end justify-between gap-4 mb-7">
+          <div><span class="inline-block text-xs font-bold uppercase tracking-widest text-amber-300 bg-amber-500/10 border border-amber-500/25 px-3 py-1 rounded-full mb-3">Limited-time offers</span><h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white">🔥 Specials for today</h2><p class="text-zinc-400 text-sm mt-2">Hand-picked Geetech deals, available for a limited time.</p></div>
+          <a href="#catalog" class="text-amber-300 text-sm font-bold hover:underline">Shop all iPhones ↓</a>
+        </div>
+        <div id="homepageSpecialsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+      </div>
+    </section>
+
     <!-- 5. FULL INTERACTIVE IPHONE CATALOG (#catalog) -->
     <section id="catalog" class="py-16 sm:py-20 bg-[#0d0d10] border-b border-white/10">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -1804,13 +1815,15 @@
 
       function buildProductCard(p) {
         var isNew = p.cond === "brand-new";
-        var hasPrice = Boolean(p.price);
+        var promoActive = Number(p.specialPrice) > 0;
+        var shownPrice = promoActive ? ("R" + Number(p.specialPrice).toLocaleString("en-ZA")) : p.price;
+        var hasPrice = Boolean(shownPrice);
         var condLabel = isNew ? "Brand New Sealed" : "Pre-Owned Tested";
         var dotClass = isNew ? "dot-sealed" : "dot-preowned";
         var storageLabel = p.spec.split(" • ")[0];
 
         var msg = hasPrice
-          ? "Hi Geetech ZA! I'd like the " + condLabel.toLowerCase() + " " + p.model + " (" + storageLabel + ") at " + p.price + ". Is it still available?"
+          ? "Hi Geetech ZA! I'd like the " + condLabel.toLowerCase() + " " + p.model + " (" + storageLabel + ") at " + shownPrice + (promoActive ? " special price" : "") + ". Is it still available?"
           : "Hi Geetech ZA! I'm interested in the " + condLabel.toLowerCase() + " " + p.model + ". What storage sizes and colours do you have, and what is the price?";
 
         var svgFallback = phoneSVG(p.shape, p.c);
@@ -1842,7 +1855,7 @@
               '<span class="absolute top-3.5 left-3.5 inline-flex items-center gap-1.5 bg-zinc-950/90 backdrop-blur-md border border-white/15 text-[11px] font-semibold text-zinc-100 px-2.5 py-1 rounded-full">' +
                 '<span class="' + dotClass + '"></span>' + condLabel +
               '</span>' +
-              '<span class="absolute top-3.5 right-3.5 font-promo uppercase text-[11px] bg-zinc-950/90 backdrop-blur-md border border-amber-500/30 text-amber-300 px-2.5 py-1 rounded font-bold">' + p.badge + '</span>' +
+              '<span class="absolute top-3.5 right-3.5 font-promo uppercase text-[11px] bg-zinc-950/90 backdrop-blur-md border border-amber-500/30 text-amber-300 px-2.5 py-1 rounded font-bold">' + (promoActive ? (p.specialLabel || 'SPECIAL TODAY') : p.badge) + '</span>' +
               visualHTML +
             '</div>' +
             '<div class="p-6">' +
@@ -1859,11 +1872,12 @@
             '</div>' +
           '</div>' +
           '<div class="px-6 pb-6 pt-4 border-t border-white/10">' +
-            '<div class="text-[10px] uppercase tracking-wider text-zinc-400 font-bold">' + (hasPrice ? (p.label || "Price") : "Pricing & Availability") + '</div>' +
-            '<div class="font-display font-extrabold ' + (hasPrice ? "text-2xl sm:text-3xl text-white" : "text-xl text-amber-400") + ' mt-0.5">' + (hasPrice ? p.price : "Ask for price") + '</div>' +
+            '<div class="text-[10px] uppercase tracking-wider text-zinc-400 font-bold">' + (hasPrice ? (promoActive ? (p.specialLabel || "SPECIAL TODAY") : (p.label || "Price")) : "Pricing & Availability") + '</div>' +
+            (promoActive ? '<div class="text-sm text-zinc-500 line-through mt-1">' + (p.price || p.normalPrice || "") + '</div>' : '') +
+            '<div class="font-display font-extrabold ' + (hasPrice ? "text-2xl sm:text-3xl text-white" : "text-xl text-amber-400") + ' mt-0.5">' + (hasPrice ? shownPrice : "Ask for price") + '</div>' +
             '<div class="mt-4 space-y-2">' +
               (p.stockQty !== undefined && p.stockQty !== null ? '<p class="text-xs mb-2 ' + (p.stockQty > 0 ? 'text-emerald-300' : 'text-red-300') + '">' + (p.stockQty > 0 ? (p.stockQty + ' in stock') : 'Out of stock') + '</p>' : '') +
-              (hasPrice && !(p.stockQty !== undefined && p.stockQty !== null && p.stockQty < 1) ? '<button type="button" class="gt-add-cart block w-full text-center bg-amber-500 hover:bg-amber-400 text-zinc-950 font-bold py-3 rounded-xl text-xs sm:text-sm transition" data-model="' + p.model.replace(/"/g, '&quot;') + '" data-spec="' + p.spec.replace(/"/g, '&quot;') + '" data-price="' + p.price + '" data-image="' + (p.img || '') + '">Add to Cart</button>' : (hasPrice ? '<button type="button" disabled class="block w-full text-center bg-zinc-700 text-zinc-400 font-bold py-3 rounded-xl text-xs sm:text-sm cursor-not-allowed">Out of Stock</button>' : '')) +
+              (hasPrice && !(p.stockQty !== undefined && p.stockQty !== null && p.stockQty < 1) ? '<button type="button" class="gt-add-cart block w-full text-center bg-amber-500 hover:bg-amber-400 text-zinc-950 font-bold py-3 rounded-xl text-xs sm:text-sm transition" data-model="' + p.model.replace(/"/g, '&quot;') + '" data-spec="' + p.spec.replace(/"/g, '&quot;') + '" data-price="' + (promoActive ? p.specialPrice : p.price) + '" data-image="' + (p.img || '') + '">Add to Cart</button>' : (hasPrice ? '<button type="button" disabled class="block w-full text-center bg-zinc-700 text-zinc-400 font-bold py-3 rounded-xl text-xs sm:text-sm cursor-not-allowed">Out of Stock</button>' : '')) +
               '<a href="' + waLink(msg) + '" target="_blank" rel="noopener" class="block w-full text-center bg-[#18181c] hover:bg-white/10 border border-white/15 text-white font-semibold py-2.5 rounded-xl text-xs sm:text-sm transition">' +
                 (hasPrice ? "Ask on WhatsApp" : "Get Price on WhatsApp") +
               '</a>' +
@@ -1958,11 +1972,8 @@
         });
       }
       function productKey(p) {
-  return [
-    (p.cond || "pre-owned").trim().toLowerCase(),
-    (p.model || "").trim().toLowerCase()
-  ].join("|");
-}
+        return [p.cond || "pre-owned", p.model || "", p.spec || ""].join("|").toLowerCase();
+      }
       function mapFirestoreProduct(doc) {
         var d = doc.data() || {};
         var cond = d.cond || d.type || "pre-owned";
@@ -1992,26 +2003,44 @@
           firestoreId: doc.id
         };
       }
+      var liveSpecials = [];
+      function specialIsLive(s) {
+        if (!s || s.active !== true) return false;
+        var now = Date.now();
+        var start = s.startAt && s.startAt.toDate ? s.startAt.toDate().getTime() : 0;
+        var end = s.endAt && s.endAt.toDate ? s.endAt.toDate().getTime() : Number.MAX_SAFE_INTEGER;
+        return now >= start && now <= end;
+      }
+      function decorateWithSpecials(products) {
+        return products.map(function (p) {
+          var offer = p.firestoreId ? liveSpecials.find(function (s) { return s.productId === p.firestoreId && specialIsLive(s); }) : null;
+          if (!offer) return p;
+          return Object.assign({}, p, {specialPrice:Number(offer.specialPrice),specialLabel:catalogText(offer.label || "SPECIAL TODAY"),normalPrice:offer.normalPrice || p.price,price:p.price || offer.normalPrice || ""});
+        });
+      }
+      function renderHomepageSpecials() {
+        var section = document.getElementById("homepageSpecials"), grid = document.getElementById("homepageSpecialsGrid");
+        if (!section || !grid) return;
+        var active = liveSpecials.filter(specialIsLive).sort(function(a,b){return (Number(a.sortOrder)||0)-(Number(b.sortOrder)||0);});
+        var offers = active.map(function (s) { return PRODUCTS.find(function(p){return p.firestoreId===s.productId;}); }).filter(Boolean).map(function(p){return decorateWithSpecials([p])[0];});
+        if (!offers.length) { section.classList.add("hidden"); grid.innerHTML=""; return; }
+        section.classList.remove("hidden"); grid.innerHTML=offers.map(buildProductCard).join("");
+        grid.querySelectorAll(".product-photo").forEach(function(imgEl){imgEl.addEventListener("error",function(){imgEl.classList.add("hidden");var fb=imgEl.nextElementSibling;if(fb)fb.classList.remove("hidden");});});
+      }
+      function refreshProductDisplays() {
+        PRODUCTS = decorateWithSpecials(PRODUCTS.map(function(p){if(p.specialPrice){var clean=Object.assign({},p);delete clean.specialPrice;delete clean.specialLabel;delete clean.normalPrice;return clean;}return p;}));
+        renderCatalog();renderHomepageSpecials();
+      }
       if (window.geetechFirebaseReady && window.geetechDb) {
         window.geetechDb.collection("products").onSnapshot(function (snapshot) {
           var liveProducts = [];
-          snapshot.forEach(function (doc) {
-            var product = mapFirestoreProduct(doc);
-            if (product) liveProducts.push(product);
-          });
+          snapshot.forEach(function (doc) { var product = mapFirestoreProduct(doc); if (product) liveProducts.push(product); });
           var merged = staticProducts.slice();
-          liveProducts.forEach(function (live) {
-            var key = productKey(live);
-            var existingIndex = merged.findIndex(function (item) { return productKey(item) === key; });
-            if (existingIndex >= 0) merged[existingIndex] = live;
-            else merged.push(live);
-          });
-          PRODUCTS = merged;
-          renderCatalog();
-        }, function (error) {
-          console.error("Geetech live inventory could not be loaded:", error);
-          // The original hard-coded catalogue remains available if Firestore is unreachable.
-        });
+          liveProducts.forEach(function (live) { var key = productKey(live); var existingIndex = merged.findIndex(function (item) { return productKey(item) === key; }); if (existingIndex >= 0) merged[existingIndex] = live; else merged.push(live); });
+          PRODUCTS = merged;refreshProductDisplays();
+        }, function (error) { console.error("Geetech live inventory could not be loaded:", error); });
+        window.geetechDb.collection("homepageSpecials").onSnapshot(function(snapshot){liveSpecials=snapshot.docs.map(function(doc){return Object.assign({id:doc.id},doc.data());});refreshProductDisplays();},function(error){console.error("Geetech homepage specials could not be loaded:",error);});
+        window.setInterval(function(){refreshProductDisplays();},60000);
       }
 
       // 6. Mega-Menu, Geetech Drive Dropdown & Mobile Drawer Controls
