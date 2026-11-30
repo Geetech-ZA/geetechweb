@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en-ZA" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Santa Tech AI – Geetech ZA Holiday Concierge</title>
+  <meta name="description" content="Chat live with Santa Tech AI from Geetech ZA in Randfontein. Get December iPhone gift recommendations, sealed + AirPods bundle details, repair quotes, and FNB Business EFT info." />
+  <meta name="theme-color" content="#09090b" />
+
+  <!-- Google Fonts: Inter Tight, Instrument Sans & Oswald -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Inter+Tight:wght@600;700;800&family=Oswald:wght@600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Instrument Sans"', 'system-ui', '-apple-system', 'sans-serif'],
+            display: ['"Inter Tight"', 'system-ui', 'sans-serif'],
+            promo: ['"Oswald"', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      color-scheme: dark;
+    }
+    html, body {
+      background-color: #09090b;
+      color: #fafafa;
+      font-family: 'Instrument Sans', system-ui, -apple-system, sans-serif;
+    }
+    .gold-gradient-text {
+      background: linear-gradient(135deg, #fde68a 0%, #f59e0b 48%, #d97706 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    /* Custom scrollbar for chat log */
+    #chatLog::-webkit-scrollbar {
+      width: 7px;
+    }
+    #chatLog::-webkit-scrollbar-track {
+      background: #0d0d10;
+    }
+    #chatLog::-webkit-scrollbar-thumb {
+      background: #27272a;
+      border-radius: 9999px;
+    }
+    #chatLog::-webkit-scrollbar-thumb:hover {
+      background: #3f3f46;
+    }
+    @keyframes typingBounce {
+      0%, 80%, 100% { transform: translateY(0); opacity: 0.4; }
+      40% { transform: translateY(-4px); opacity: 1; }
+    }
+    .typing-dot {
+      animation: typingBounce 1.2s infinite ease-in-out;
+    }
+    .typing-dot:nth-child(2) { animation-delay: 0.15s; }
+    .typing-dot:nth-child(3) { animation-delay: 0.3s; }
+  </style>
+</head>
+<body class="bg-[#09090b] text-zinc-50 antialiased min-h-screen flex flex-col selection:bg-amber-500 selection:text-zinc-950">
+
+  <!-- Top Header Bar -->
+  <header class="sticky top-0 z-40 bg-[#09090b]/90 backdrop-blur-xl border-b border-white/10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <a href="index.html" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-[#141417] hover:bg-white/10 border border-white/10 text-xs sm:text-sm font-semibold text-zinc-200 transition">
+          <span>← Back to Store</span>
+        </a>
+        <div class="hidden sm:flex items-center gap-2 text-xs text-zinc-400">
+          <span>•</span>
+          <span class="font-display font-bold text-white">Geetech ZA</span>
+          <span>Homelake, Randfontein</span>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button type="button" id="clearChatBtn" class="px-3 py-1.5 rounded-xl bg-[#141417] hover:bg-white/10 border border-white/10 text-xs font-semibold text-zinc-300 transition">
+          New Chat
+        </button>
+        <a href="https://wa.me/27764533222?text=Hi%20Santa%20Tech%20at%20Geetech%20ZA!%20I%20was%20just%20chatting%20with%20your%20AI%20concierge." target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 bg-[#16a34a] hover:bg-[#15803d] text-white font-semibold text-xs sm:text-sm px-3.5 py-2 rounded-xl transition">
+          <span>WhatsApp Store</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+    <!-- Left Column: Santa Tech Persona & Quick Store Facts -->
+    <aside class="lg:col-span-4 space-y-5">
+      <div class="bg-[#111114] border border-amber-500/30 rounded-3xl p-6 shadow-2xl relative overflow-hidden">
+        <div class="absolute -top-16 -right-16 w-44 h-44 rounded-full bg-amber-500/15 blur-3xl pointer-events-none"></div>
+
+        <div class="flex items-center gap-4">
+          <div class="relative w-20 h-20 rounded-full overflow-hidden border-2 border-amber-400 bg-[#18181c] shrink-0 shadow-lg">
+            <img id="santaAvatarImg" src="santa-tech.jpg" alt="Santa Tech – Geetech ZA Holiday Concierge" class="w-full h-full object-cover object-top" />
+            <div id="santaAvatarFallback" class="hidden w-full h-full flex items-center justify-center bg-gradient-to-br from-amber-500/30 to-zinc-900">
+              <svg viewBox="0 0 120 120" class="w-12 h-12" role="img" aria-label="Santa Tech Mascot">
+                <circle cx="60" cy="64" r="34" fill="#fde68a" />
+                <path d="M26 68 Q60 112 94 68 Q82 96 60 98 Q38 96 26 68 Z" fill="#ffffff" />
+                <path d="M26 44 Q60 8 94 44 Z" fill="#dc2626" />
+                <rect x="22" y="40" width="76" height="10" rx="5" fill="#ffffff" />
+                <circle cx="96" cy="42" r="7" fill="#ffffff" />
+                <rect x="38" y="52" width="18" height="11" rx="3" fill="#09090b" stroke="#f59e0b" stroke-width="2" />
+                <rect x="64" y="52" width="18" height="11" rx="3" fill="#09090b" stroke="#f59e0b" stroke-width="2" />
+              </svg>
+            </div>
+          </div>
+
+          <div>
+            <span class="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-widest text-emerald-400 bg-emerald-500/15 border border-emerald-500/30 px-2.5 py-0.5 rounded-full">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+              Online • AI Concierge
+            </span>
+            <h1 class="font-display font-extrabold text-2xl text-white mt-1">Santa Tech AI</h1>
+            <p class="text-xs text-zinc-400">Dezemba Gift &amp; Repair Guide</p>
+          </div>
+        </div>
+
+        <p class="text-xs sm:text-sm text-zinc-300 mt-4 leading-relaxed">
+          Howzit! I'm <strong class="text-white">Santa Tech</strong>, Geetech ZA's festive AI specialist in Homelake, Randfontein. Ask me to help pick a December iPhone gift, explain the <strong class="text-amber-300">Free AirPods</strong> sealed bundle, estimate a repair, or share our <strong class="text-white">FNB Business EFT</strong> details.
+        </p>
+
+        <div class="mt-5 pt-4 border-t border-white/10 space-y-2 text-xs text-zinc-400">
+          <div class="flex justify-between">
+            <span>Dezemba Picks:</span>
+            <strong class="text-amber-400">XR R3.6k · 11 R4.8k · 13 R7k</strong>
+          </div>
+          <div class="flex justify-between">
+            <span>FNB Acc:</span>
+            <strong class="text-white">63139188593 (250655)</strong>
+          </div>
+          <div class="flex justify-between">
+            <span>Store &amp; Hours:</span>
+            <strong class="text-zinc-200">Mon–Sat 08:30–18:00</strong>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Starter Prompts -->
+      <div class="bg-[#111114] border border-white/10 rounded-3xl p-5 space-y-3">
+        <p class="text-[11px] font-bold uppercase tracking-widest text-amber-400">Quick Questions for Santa Tech</p>
+        <div class="flex flex-col gap-2">
+          <button type="button" data-prompt="Which iPhone gift do you recommend under R5,000 for Dezemba?" class="starter-prompt text-left text-xs sm:text-sm text-zinc-200 hover:text-white bg-[#18181c] hover:bg-white/10 border border-white/10 hover:border-amber-400/50 px-3.5 py-2.5 rounded-xl transition">
+            🎁 Best Dezemba gift under R5,000?
+          </button>
+          <button type="button" data-prompt="Tell me about the brand new sealed iPhones with Free AirPods and how delivery works." class="starter-prompt text-left text-xs sm:text-sm text-zinc-200 hover:text-white bg-[#18181c] hover:bg-white/10 border border-white/10 hover:border-amber-400/50 px-3.5 py-2.5 rounded-xl transition">
+            🎧 Sealed iPhones + Free AirPods &amp; delivery
+          </button>
+          <button type="button" data-prompt="What are your starting prices for screen replacements, battery swaps, and housing makeovers?" class="starter-prompt text-left text-xs sm:text-sm text-zinc-200 hover:text-white bg-[#18181c] hover:bg-white/10 border border-white/10 hover:border-amber-400/50 px-3.5 py-2.5 rounded-xl transition">
+            🛠️ Screen, battery &amp; makeover repair prices
+          </button>
+          <button type="button" data-prompt="Share the official FNB Business EFT details and payment reference format." class="starter-prompt text-left text-xs sm:text-sm text-zinc-200 hover:text-white bg-[#18181c] hover:bg-white/10 border border-white/10 hover:border-amber-400/50 px-3.5 py-2.5 rounded-xl transition">
+            🏦 FNB Business EFT details &amp; reference
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Right Column: Live AI Chat Window -->
+    <section class="lg:col-span-8 bg-[#111114] border border-white/15 rounded-3xl shadow-2xl flex flex-col h-[74vh] min-h-[520px] max-h-[780px] overflow-hidden" aria-label="Chat with Santa Tech AI">
+
+      <!-- Chat Top Banner -->
+      <div class="px-5 py-4 border-b border-white/10 bg-[#141417] flex items-center justify-between gap-3">
+        <div>
+          <h2 class="font-display font-bold text-base sm:text-lg text-white">Live Concierge Chat</h2>
+          <p class="text-[11px] sm:text-xs text-zinc-400">Powered by Gemini • Confirm final live stock &amp; reserve on WhatsApp (076 453 3222)</p>
+        </div>
+        <a href="index.html#catalog" class="text-xs font-bold text-amber-400 hover:underline shrink-0">
+          View All 27 iPhones →
+        </a>
+      </div>
+
+      <!-- Messages Container -->
+      <div id="chatLog" class="flex-1 overflow-y-auto p-4 sm:p-6 space-y-4">
+        <!-- Initial Santa Tech Welcome Message -->
+        <div class="flex items-start gap-3">
+          <div class="w-8 h-8 rounded-full bg-amber-500/20 border border-amber-400/40 flex items-center justify-center text-xs font-bold text-amber-300 shrink-0 mt-0.5">
+            ST
+          </div>
+          <div class="max-w-[85%] bg-[#18181c] border border-white/10 rounded-2xl rounded-tl-sm px-4 py-3 text-sm text-zinc-100 leading-relaxed space-y-2">
+            <p>Ho-ho-howzit! Welcome to <strong class="text-white">Santa Tech AI</strong> at <strong class="text-amber-300">Geetech ZA</strong> in Homelake, Randfontein.</p>
+            <p class="text-zinc-300 text-xs sm:text-sm">Whether you're shopping our Dezemba Gift Guide (<strong>iPhone XR R3,600</strong>, <strong>iPhone 11 R4,800</strong>, <strong>iPhone 13 R7,000</strong>), looking at <strong>Brand New Sealed iPhones with Free AirPods</strong>, or booking a screen/battery/makeover repair—what can I help you with today?</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Status / Error Notice Bar -->
+      <div id="chatStatusBar" class="hidden px-5 py-2 bg-amber-500/10 border-t border-amber-500/25 text-xs text-amber-200"></div>
+
+      <!-- Composer Form -->
+      <form id="chatForm" class="p-3 sm:p-4 border-t border-white/10 bg-[#141417] flex items-end gap-2.5">
+        <label for="chatInput" class="sr-only">Message Santa Tech AI</label>
+        <textarea id="chatInput" rows="1" placeholder="Ask Santa Tech about iPhone prices, Free AirPods bundles, repairs, or FNB EFT..." required class="flex-1 resize-none bg-[#0d0d10] border border-white/15 focus:border-amber-400 rounded-2xl px-4 py-3 text-sm text-white placeholder-zinc-500 outline-none max-h-32 transition"></textarea>
+        <button type="submit" id="sendBtn" class="bg-amber-500 hover:bg-amber-400 disabled:opacity-50 disabled:cursor-not-allowed text-zinc-950 font-bold text-sm px-5 py-3 rounded-2xl transition shrink-0">
+          Send
+        </button>
+      </form>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      // Avatar image fallback handler
+      var avatarImg = document.getElementById("santaAvatarImg");
+      var avatarFallback = document.getElementById("santaAvatarFallback");
+      if (avatarImg && avatarFallback) {
+        function showAvatarFallback() {
+          avatarImg.classList.add("hidden");
+          avatarFallback.classList.remove("hidden");
+        }
+        avatarImg.addEventListener("error", showAvatarFallback);
+        if (avatarImg.complete && avatarImg.naturalWidth === 0) {
+          showAvatarFallback();
+        }
+      }
+
+      var SYSTEM_INSTRUCTION = [
+        "You are Santa Tech AI, the friendly, knowledgeable, and festive South African holiday concierge for Geetech ZA (Geetech Electronic Store) in Homelake, Randfontein.",
+        "Speak warmly, clearly, and concisely in helpful South African English (light, natural festive/Mzansi warmth without overdoing slang).",
+        "Use ONLY verified Geetech ZA details below when quoting prices, banking, repairs, or locations:",
+        "- Location: 2 Constance Avenue, Homelake, Randfontein, 1759, Gauteng, South Africa.",
+        "- Trading hours: Monday to Saturday, 08:30 to 18:00.",
+        "- WhatsApp / Phone: +27 76 453 3222 (076 453 3222). Email: geetechza@gmail.com.",
+        "- Dezemba Gift Guide featured prices: iPhone XR 64GB at R3,600; iPhone 11 64GB at R4,800; iPhone 13 128GB at R7,000.",
+        "- Full range: 27 iPhone models total (18 Pre-Owned 30-point lab-tested models from XS/XR up to 14 Pro Max; 9 Brand New Sealed models including iPhone 15, 16, 16e, 16 Plus, 17, 17e, Air, 17 Pro, and 17 Pro Max).",
+        "- Sealed promo: Every Brand New Factory-Sealed iPhone includes Complimentary AirPods.",
+        "- Repairs & Makeovers: Screen replacements from R550 (with True Tone transfer), Battery swaps from R450, Charging & Software diagnostics/fixes from R250, and full iPhone Makeovers (housing colour swaps / back-glass restorations) on custom quote.",
+        "- Payment & Delivery: Inspect & pay on collection in Homelake, Randfontein; or Instant EFT / PayShap into official FNB Business Account — Bank: FNB (First National Bank), Account Name: Geetech Electronic Store, Account Type: Business Account, Account Number: 63139188593, Branch Code: 250655. Reference format: Your Name + iPhone Model. Delivery options: Store collection in Randfontein, Nationwide Courier (The Courier Guy), PostNet, or Paxi (PEP).",
+        "- Remind users to confirm live stock availability and send Proof of Payment via WhatsApp (+27 76 453 3222) before transferring funds."
+      ].join("\n");
+
+      var chatLog = document.getElementById("chatLog");
+      var chatForm = document.getElementById("chatForm");
+      var chatInput = document.getElementById("chatInput");
+      var sendBtn = document.getElementById("sendBtn");
+      var clearChatBtn = document.getElementById("clearChatBtn");
+      var statusBar = document.getElementById("chatStatusBar");
+
+      // Conversation history formatted for Gemini generateContent
+      var conversationHistory = [];
+      var isSending = false;
+
+      // Local store concierge fallback so questions work even from file:// or without a live API key
+      function buildLocalConciergeReply(queryText) {
+        var q = (queryText || "").toLowerCase();
+
+        if (q.indexOf("where") !== -1 || q.indexOf("locat") !== -1 || q.indexOf("address") !== -1 || q.indexOf("randfontein") !== -1 || q.indexOf("homelake") !== -1 || q.indexOf("hour") !== -1 || q.indexOf("open") !== -1) {
+          return "We're located at **2 Constance Avenue, Homelake, Randfontein, 1759** (Gauteng). Our trading hours are **Monday to Saturday, 08:30 – 18:00**. You can inspect and collect in person or message us on WhatsApp at **076 453 3222**!";
+        }
+
+        if (q.indexOf("fnb") !== -1 || q.indexOf("eft") !== -1 || q.indexOf("bank") !== -1 || q.indexOf("account") !== -1 || q.indexOf("pay") !== -1 || q.indexOf("reference") !== -1) {
+          return "Our official banking details are:\n• **Bank:** FNB (First National Bank)\n• **Account Name:** Geetech Electronic Store\n• **Account Type:** Business Account\n• **Account Number:** **63139188593**\n• **Branch Code:** **250655**\n• **Payment Reference:** **Your Name + iPhone Model**\nPlease confirm live stock on WhatsApp (**076 453 3222**) and send your Proof of Payment before dispatch.";
+        }
+
+        if (q.indexOf("repair") !== -1 || q.indexOf("screen") !== -1 || q.indexOf("battery") !== -1 || q.indexOf("makeover") !== -1 || q.indexOf("housing") !== -1 || q.indexOf("charg") !== -1) {
+          return "Here are our starting hardware repair & makeover options in Homelake, Randfontein:\n• **Screen Replacements:** **From R550** (OLED & LCD with True Tone transfer)\n• **Battery Swaps:** **From R450**\n• **Charging & Software:** **From R250**\n• **iPhone Makeovers:** **Custom Quote** (housing colour swaps & back-glass restorations)\nTap **WhatsApp Store** above to book your slot with Santa Tech!";
+        }
+
+        if (q.indexOf("airpods") !== -1 || q.indexOf("sealed") !== -1 || q.indexOf("brand new") !== -1 || q.indexOf("deliver") !== -1 || q.indexOf("courier") !== -1 || q.indexOf("postnet") !== -1 || q.indexOf("paxi") !== -1) {
+          return "Every **Brand New Factory-Sealed iPhone** (iPhone 15, 16, 16e, 16 Plus, 17, 17e, Air, 17 Pro & 17 Pro Max) includes **Complimentary AirPods**! You can collect at **2 Constance Avenue, Homelake, Randfontein**, or choose tracked delivery via **The Courier Guy**, **PostNet**, or **Paxi (PEP)**.";
+        }
+
+        return "Here is our **Dezemba Gift Guide** highlight in Homelake, Randfontein:\n• **iPhone XR (64GB):** **R3,600** (great pick under R4,000)\n• **iPhone 11 (64GB):** **R4,800** (dual-camera best seller)\n• **iPhone 13 (128GB):** **R7,000** (most gifted Dezemba model)\n• **Brand New Sealed iPhones (15–17):** Include **Complimentary AirPods**\n\nAll pre-owned units are **30-point lab tested**, and we offer store collection in Randfontein as well as **The Courier Guy**, **PostNet**, and **Paxi**. Message **076 453 3222** on WhatsApp to reserve live stock!";
+      }
+
+      function setStatus(message, isError) {
+        if (!statusBar) return;
+        if (!message) {
+          statusBar.classList.add("hidden");
+          statusBar.textContent = "";
+          return;
+        }
+        statusBar.textContent = message;
+        statusBar.classList.remove("hidden");
+        if (isError) {
+          statusBar.className = "px-5 py-2 bg-red-500/15 border-t border-red-500/30 text-xs text-red-200";
+        } else {
+          statusBar.className = "px-5 py-2 bg-amber-500/10 border-t border-amber-500/25 text-xs text-amber-200";
+        }
+      }
+
+      function escapeHTML(str) {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function formatReplyText(rawText) {
+        // Basic safe formatting for bold (**text**) and line breaks
+        var escaped = escapeHTML(rawText);
+        var bolded = escaped.replace(/\*\*([^*]+)\*\*/g, "<strong class='text-white font-bold'>$1</strong>");
+        return bolded.replace(/\n/g, "<br />");
+      }
+
+      function appendUserBubble(text) {
+        var row = document.createElement("div");
+        row.className = "flex items-start justify-end gap-3";
+        row.innerHTML =
+          "<div class='max-w-[85%] bg-amber-500 text-zinc-950 font-medium rounded-2xl rounded-tr-sm px-4 py-3 text-sm leading-relaxed shadow-md'>" +
+            escapeHTML(text).replace(/\n/g, "<br />") +
+          "</div>";
+        chatLog.appendChild(row);
+        chatLog.scrollTop = chatLog.scrollHeight;
+      }
+
+      function appendAssistantBubble(htmlContent) {
+        var row = document.createElement("div");
+        row.className = "flex items-start gap-3";
+        row.innerHTML =
+          "<div class='w-8 h-8 rounded-full bg-amber-500/20 border border-amber-400/40 flex items-center justify-center text-xs font-bold text-amber-300 shrink-0 mt-0.5'>ST</div>" +
+          "<div class='max-w-[85%] bg-[#18181c] border border-white/10 rounded-2xl rounded-tl-sm px-4 py-3 text-sm text-zinc-100 leading-relaxed'>" +
+            htmlContent +
+          "</div>";
+        chatLog.appendChild(row);
+        chatLog.scrollTop = chatLog.scrollHeight;
+      }
+
+      function showTypingIndicator() {
+        var row = document.createElement("div");
+        row.id = "typingIndicatorRow";
+        row.className = "flex items-start gap-3";
+        row.innerHTML =
+          "<div class='w-8 h-8 rounded-full bg-amber-500/20 border border-amber-400/40 flex items-center justify-center text-xs font-bold text-amber-300 shrink-0 mt-0.5'>ST</div>" +
+          "<div class='bg-[#18181c] border border-white/10 rounded-2xl rounded-tl-sm px-4 py-3.5 flex items-center gap-1.5'>" +
+            "<span class='w-2 h-2 rounded-full bg-amber-400 typing-dot'></span>" +
+            "<span class='w-2 h-2 rounded-full bg-amber-400 typing-dot'></span>" +
+            "<span class='w-2 h-2 rounded-full bg-amber-400 typing-dot'></span>" +
+          "</div>";
+        chatLog.appendChild(row);
+        chatLog.scrollTop = chatLog.scrollHeight;
+      }
+
+      function removeTypingIndicator() {
+        var el = document.getElementById("typingIndicatorRow");
+        if (el) el.remove();
+      }
+
+      async function callGeminiWithBackoff(contentsPayload) {
+        var apiKey = "AQ.Ab8RN6IaP1uR8Ps5yAGmOJydCPIRc_XVmxjYHlBhc8tdwyDOqw";
+        var url = "https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=" + apiKey;
+        var delays = [1000, 2000, 4000];
+        var lastError = null;
+
+        for (var attempt = 0; attempt <= delays.length; attempt++) {
+          try {
+            var response = await fetch(url, {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                contents: contentsPayload,
+                systemInstruction: {
+                  parts: [{ text: SYSTEM_INSTRUCTION }]
+                }
+              })
+            });
+
+            if (!response.ok) {
+              if ((response.status === 429 || response.status >= 500) && attempt < delays.length) {
+                await new Promise(function (resolve) { setTimeout(resolve, delays[attempt]); });
+                continue;
+              }
+              throw new Error("Request failed (" + response.status + ")");
+            }
+
+            var data = await response.json();
+            var replyText = data &&
+              data.candidates &&
+              data.candidates[0] &&
+              data.candidates[0].content &&
+              data.candidates[0].content.parts &&
+              data.candidates[0].content.parts[0] &&
+              data.candidates[0].content.parts[0].text;
+
+            if (!replyText) {
+              throw new Error("Empty response from Santa Tech AI");
+            }
+            return replyText.trim();
+          } catch (err) {
+            lastError = err;
+            if (attempt < delays.length) {
+              await new Promise(function (resolve) { setTimeout(resolve, delays[attempt]); });
+            }
+          }
+        }
+        throw lastError || new Error("Unable to reach Santa Tech AI");
+      }
+
+      async function handleUserMessage(text) {
+        var trimmed = (text || "").trim();
+        if (!trimmed || isSending) return;
+
+        isSending = true;
+        sendBtn.disabled = true;
+        setStatus("", false);
+
+        appendUserBubble(trimmed);
+        conversationHistory.push({
+          role: "user",
+          parts: [{ text: trimmed }]
+        });
+
+        showTypingIndicator();
+
+        try {
+          var reply = await callGeminiWithBackoff(conversationHistory);
+          removeTypingIndicator();
+          conversationHistory.push({
+            role: "model",
+            parts: [{ text: reply }]
+          });
+          appendAssistantBubble(formatReplyText(reply));
+        } catch (err) {
+          removeTypingIndicator();
+          var fallbackReply = buildLocalConciergeReply(trimmed);
+          conversationHistory.push({
+            role: "model",
+            parts: [{ text: fallbackReply }]
+          });
+          appendAssistantBubble(formatReplyText(fallbackReply));
+        } finally {
+          isSending = false;
+          sendBtn.disabled = false;
+          chatInput.focus();
+        }
+      }
+
+      chatForm.addEventListener("submit", function (e) {
+        e.preventDefault();
+        var val = chatInput.value;
+        chatInput.value = "";
+        chatInput.style.height = "auto";
+        handleUserMessage(val);
+      });
+
+      chatInput.addEventListener("keydown", function (e) {
+        if (e.key === "Enter" && !e.shiftKey) {
+          e.preventDefault();
+          chatForm.dispatchEvent(new Event("submit"));
+        }
+      });
+
+      chatInput.addEventListener("input", function () {
+        this.style.height = "auto";
+        this.style.height = Math.min(this.scrollHeight, 128) + "px";
+      });
+
+      document.querySelectorAll(".starter-prompt").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          handleUserMessage(btn.dataset.prompt);
+        });
+      });
+
+      clearChatBtn.addEventListener("click", function () {
+        conversationHistory = [];
+        setStatus("", false);
+        chatLog.innerHTML =
+          "<div class='flex items-start gap-3'>" +
+            "<div class='w-8 h-8 rounded-full bg-amber-500/20 border border-amber-400/40 flex items-center justify-center text-xs font-bold text-amber-300 shrink-0 mt-0.5'>ST</div>" +
+            "<div class='max-w-[85%] bg-[#18181c] border border-white/10 rounded-2xl rounded-tl-sm px-4 py-3 text-sm text-zinc-100 leading-relaxed'>" +
+              "Fresh chat started! Ask me anything about <strong>Dezemba iPhone gifts</strong>, <strong>Sealed + Free AirPods</strong> bundles, <strong>repairs</strong>, or <strong>FNB Business EFT</strong>." +
+            "</div>" +
+          "</div>";
+      });
+    })();
+  </script>
+</body>
+</html>
