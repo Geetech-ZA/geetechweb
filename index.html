@@ -763,6 +763,18 @@
           Pictures are illustrations. Colour, storage options, and actual device condition can be confirmed instantly on WhatsApp or with <a href="santa-tech.html" class="text-amber-300 hover:underline">Santa Tech AI</a>.
         </p>
 
+        <!-- Shop categories: iPhones remain the default category -->
+        <div class="mb-6 flex flex-wrap gap-2" id="shopCategoryFilters" aria-label="Shop by category">
+          <button type="button" data-shop-category="iphones" class="shop-category-btn rounded-full px-4 py-2 text-xs font-bold bg-amber-400 text-zinc-950">iPhones</button>
+          <button type="button" data-shop-category="airpods" class="shop-category-btn rounded-full px-4 py-2 text-xs font-semibold bg-white/10 text-white">AirPods &amp; Earbuds</button>
+          <button type="button" data-shop-category="smartwatches" class="shop-category-btn rounded-full px-4 py-2 text-xs font-semibold bg-white/10 text-white">Smartwatches</button>
+          <button type="button" data-shop-category="speakers" class="shop-category-btn rounded-full px-4 py-2 text-xs font-semibold bg-white/10 text-white">Speakers</button>
+          <button type="button" data-shop-category="chargers" class="shop-category-btn rounded-full px-4 py-2 text-xs font-semibold bg-white/10 text-white">Chargers &amp; Cables</button>
+          <button type="button" data-shop-category="power-banks" class="shop-category-btn rounded-full px-4 py-2 text-xs font-semibold bg-white/10 text-white">Power Banks</button>
+          <button type="button" data-shop-category="accessories" class="shop-category-btn rounded-full px-4 py-2 text-xs font-semibold bg-white/10 text-white">Accessories</button>
+          <button type="button" data-shop-category="gaming" class="shop-category-btn rounded-full px-4 py-2 text-xs font-semibold bg-white/10 text-white">Gaming</button>
+          <button type="button" data-shop-category="all" class="shop-category-btn rounded-full px-4 py-2 text-xs font-semibold bg-white/10 text-white">All Products</button>
+        </div>
         <!-- Dynamic Catalog Grid -->
         <div id="catalogGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
       </div>
@@ -1825,6 +1837,8 @@
       // 5. Render Sleek Catalog Cards with Collapsible Specs
       var currentCondition = "pre-owned";
       var currentSearch = "";
+      var currentShopCategory = "iphones";
+      var shopCategoryButtons = document.querySelectorAll("[data-shop-category]");
       var catalogGrid = document.getElementById("catalogGrid");
       var catalogSearch = document.getElementById("catalogSearch");
       var catalogTabs = document.querySelectorAll(".catalog-tab");
@@ -1834,7 +1848,8 @@
         var promoActive = Number(p.specialPrice) > 0;
         var shownPrice = promoActive ? ("R" + Number(p.specialPrice).toLocaleString("en-ZA")) : p.price;
         var hasPrice = Boolean(shownPrice);
-        var condLabel = isNew ? "Brand New Sealed" : "Pre-Owned Tested";
+        var isIphone = (p.category || "iphones") === "iphones";
+        var condLabel = isIphone ? (isNew ? "Brand New Sealed" : "Pre-Owned Tested") : ((p.category || "Gadget").replace(/-/g," ").replace(/\b\w/g,function(c){return c.toUpperCase();}));
         var dotClass = isNew ? "dot-sealed" : "dot-preowned";
         var storageLabel = p.spec.split(" • ")[0];
 
@@ -1842,7 +1857,8 @@
           ? "Hi Geetech ZA! I'd like the " + condLabel.toLowerCase() + " " + p.model + " (" + storageLabel + ") at " + shownPrice + (promoActive ? " special price" : "") + ". Is it still available?"
           : "Hi Geetech ZA! I'm interested in the " + condLabel.toLowerCase() + " " + p.model + ". What storage sizes and colours do you have, and what is the price?";
 
-        var svgFallback = phoneSVG(p.shape, p.c);
+        var gadgetEmoji = ({airpods:"🎧",smartwatches:"⌚",speakers:"🔊",chargers:"🔌","power-banks":"🔋",gaming:"🎮"})[p.category] || "📦";
+        var svgFallback = isIphone ? phoneSVG(p.shape, p.c) : "<div class=\"text-6xl\">" + gadgetEmoji + "</div>";
         var stageBg = p.img
           ? "bg-[radial-gradient(circle_at_50%_40%,_#ffffff_0%,_#e4e4e7_100%)]"
           : "bg-[radial-gradient(circle_at_center,_rgba(245,158,11,0.14),_#18181c_75%)]";
@@ -1906,16 +1922,17 @@
         if (!catalogGrid) return;
         var q = currentSearch.trim().toLowerCase();
         var filtered = PRODUCTS.filter(function (p) {
-          var matchesCond = currentCondition === "all" || p.cond === currentCondition;
+          var matchesCategory = currentShopCategory === "all" || (p.category || "iphones") === currentShopCategory;
+          var matchesCond = currentShopCategory !== "iphones" ? true : (currentCondition === "all" || p.cond === currentCondition);
           var matchesQuery = !q || p.model.toLowerCase().indexOf(q) !== -1 || p.spec.toLowerCase().indexOf(q) !== -1;
-          return matchesCond && matchesQuery;
+          return matchesCategory && matchesCond && matchesQuery;
         });
 
         if (filtered.length === 0) {
           catalogGrid.innerHTML =
             '<div class="col-span-full bg-[#111114] border border-white/10 rounded-3xl p-10 text-center space-y-3">' +
-              '<h3 class="font-display font-bold text-xl text-white">No matching iPhones found</h3>' +
-              '<p class="text-sm text-zinc-400 max-w-md mx-auto">Our stock updates daily. Message us on WhatsApp to ask about specific storage sizes or colours.</p>' +
+              '<h3 class="font-display font-bold text-xl text-white">No matching products found</h3>' +
+              '<p class="text-sm text-zinc-400 max-w-md mx-auto">Our stock updates daily. Message Geetech ZA on WhatsApp if you cannot find what you need.</p>' +
               '<div class="pt-2 flex flex-wrap justify-center gap-3">' +
                 '<button type="button" id="resetFiltersBtn" class="bg-white text-zinc-950 font-bold text-xs px-5 py-2.5 rounded-xl">Reset Filters</button>' +
                 '<a href="' + waLink("Hi Geetech ZA! Which iPhones do you currently have in stock?") + '" target="_blank" rel="noopener" class="bg-[#16a34a] text-white font-semibold text-xs px-5 py-2.5 rounded-xl">Ask on WhatsApp</a>' +
@@ -1969,6 +1986,24 @@
           setCatalogCondition(tab.dataset.cond);
         });
       });
+      shopCategoryButtons.forEach(function (button) {
+        button.addEventListener("click", function () {
+          currentShopCategory = button.dataset.shopCategory;
+          shopCategoryButtons.forEach(function (b) {
+            var active = b === button;
+            b.classList.toggle("bg-amber-400", active);
+            b.classList.toggle("text-zinc-950", active);
+            b.classList.toggle("font-bold", active);
+            b.classList.toggle("bg-white/10", !active);
+            b.classList.toggle("text-white", !active);
+            b.classList.toggle("font-semibold", !active);
+          });
+          catalogTabs.forEach(function(tab){tab.classList.toggle("hidden", currentShopCategory !== "iphones");});
+          if (currentShopCategory !== "iphones") currentCondition = "all";
+          else currentCondition = "pre-owned";
+          renderCatalog();
+        });
+      });
 
       if (catalogSearch) {
         catalogSearch.addEventListener("input", function (e) {
@@ -1988,12 +2023,15 @@
         });
       }
       function productKey(p) {
-        return [p.cond || "pre-owned", p.model || "", p.spec || ""].join("|").toLowerCase();
+        return [p.category || "iphones", p.cond || "pre-owned", p.model || "", p.spec || ""].join("|").toLowerCase();
       }
       function mapFirestoreProduct(doc) {
         var d = doc.data() || {};
+        var category = d.category || "iphones";
+        var allowedCategories = ["iphones","airpods","smartwatches","speakers","chargers","power-banks","accessories","gaming"];
+        if (allowedCategories.indexOf(category) < 0) category = "iphones";
         var cond = d.cond || d.type || "pre-owned";
-        if (cond !== "brand-new" && cond !== "pre-owned") return null;
+        if (cond !== "brand-new" && cond !== "pre-owned") cond = "brand-new";
         if (d.active === false) return null;
         var rawPrice = d.price == null ? "" : String(d.price);
         var stock = d.stockQty == null ? null : Math.max(0, Number(d.stockQty) || 0);
@@ -2002,6 +2040,7 @@
         var yoco = String(d.yoco || "");
         if (yoco && !/^https:\/\//i.test(yoco)) yoco = "";
         return {
+          category: category,
           cond: cond,
           featured: d.featured === true,
           model: catalogText(d.model || "iPhone"),
