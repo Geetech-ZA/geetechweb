@@ -219,21 +219,15 @@
 
       <!-- Center: Desktop Nav + Mega-Menu -->
       <nav class="hidden lg:flex items-center gap-1" aria-label="Primary Navigation">
-        <a href="#gift-guide" class="font-promo uppercase tracking-wider text-sm font-bold px-3.5 py-2 rounded-lg bg-amber-500/15 text-amber-300 border border-amber-500/35 hover:bg-amber-500 hover:text-zinc-950 transition">
-          Gift Guide
-        </a>
-
-        <!-- Shop iPhones Mega-Menu Trigger -->
+        <!-- Shop Categories Dropdown -->
         <div class="relative" id="megaWrapper">
-          <button type="button" id="megaTrigger" aria-expanded="false" aria-controls="megaPanel" class="inline-flex items-center gap-1.5 text-sm font-medium text-zinc-300 hover:text-white px-3.5 py-2 rounded-lg hover:bg-white/5 transition">
-            <span>Shop iPhones</span>
-            <svg id="megaChevron" class="w-4 h-4 text-zinc-400 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <button type="button" id="megaTrigger" aria-expanded="false" aria-controls="megaPanel" class="inline-flex items-center gap-2 text-sm font-bold text-zinc-950 bg-amber-400 hover:bg-amber-300 px-4 py-2.5 rounded-xl transition shadow-lg shadow-amber-950/20">
+            <span>Shop Categories</span>
+            <svg id="megaChevron" class="w-4 h-4 text-zinc-800 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6" />
             </svg>
           </button>
         </div>
-
-        <a href="santa-tech.html" class="text-sm font-semibold text-amber-300 hover:text-amber-200 px-3.5 py-2 rounded-lg hover:bg-amber-500/10 transition">Santa Tech AI</a>
         <a href="#repairs" class="text-sm font-medium text-zinc-300 hover:text-white px-3.5 py-2 rounded-lg hover:bg-white/5 transition">Repairs</a>
         <a href="#delivery" class="text-sm font-medium text-zinc-300 hover:text-white px-3.5 py-2 rounded-lg hover:bg-white/5 transition">FNB EFT &amp; Delivery</a>
 
@@ -276,109 +270,38 @@
       </div>
     </div>
 
-    <!-- 3-COLUMN MEGA-MENU PANEL (DESKTOP) -->
+    <!-- SHOP CATEGORIES DROPDOWN PANEL (DESKTOP) -->
     <div id="megaPanel" class="hidden border-t border-white/10 bg-[#111114]/98 backdrop-blur-2xl shadow-2xl">
-      <div class="max-w-7xl mx-auto px-6 lg:px-8 py-8 grid grid-cols-12 gap-8">
-        <!-- Column 1: Shop by Model -->
-        <div class="col-span-6">
-          <p class="text-xs font-bold uppercase tracking-widest text-amber-400 mb-4">Shop by Model</p>
-          <ul class="grid grid-cols-2 gap-2.5">
-            <li>
-              <a href="#catalog" data-filter-search="iPhone XR" class="mega-filter-link flex items-center justify-between p-3 rounded-xl bg-[#18181c] border border-white/10 hover:border-amber-400/60 transition">
-                <span class="font-semibold text-sm text-white">iPhone XR</span>
-                <small class="text-xs text-amber-400 font-bold">from R3,600</small>
-              </a>
-            </li>
-            <li>
-              <a href="#catalog" data-filter-search="iPhone 11" class="mega-filter-link flex items-center justify-between p-3 rounded-xl bg-[#18181c] border border-white/10 hover:border-amber-400/60 transition">
-                <span class="font-semibold text-sm text-white">iPhone 11</span>
-                <small class="text-xs text-amber-400 font-bold">from R4,800</small>
-              </a>
-            </li>
-            <li>
-              <a href="#catalog" data-filter-search="iPhone 12" class="mega-filter-link flex items-center justify-between p-3 rounded-xl bg-[#18181c] border border-white/10 hover:border-amber-400/60 transition">
-                <span class="font-semibold text-sm text-white">iPhone 12 Series</span>
-                <small class="text-xs text-zinc-400">Mini · 12 · Pro Max</small>
-              </a>
-            </li>
-            <li>
-              <a href="#catalog" data-filter-search="iPhone 13" class="mega-filter-link flex items-center justify-between p-3 rounded-xl bg-[#18181c] border border-white/10 hover:border-amber-400/60 transition">
-                <span class="font-semibold text-sm text-white">iPhone 13</span>
-                <small class="text-xs text-amber-400 font-bold">from R7,000</small>
-              </a>
-            </li>
-            <li>
-              <a href="#catalog" data-filter-search="iPhone 14" class="mega-filter-link flex items-center justify-between p-3 rounded-xl bg-[#18181c] border border-white/10 hover:border-amber-400/60 transition">
-                <span class="font-semibold text-sm text-white">iPhone 14 Series</span>
-                <small class="text-xs text-zinc-400">14 · Plus · Pro Max</small>
-              </a>
-            </li>
-            <li>
-              <a href="#catalog" data-filter-cond="brand-new" class="mega-filter-link flex items-center justify-between p-3 rounded-xl bg-[#18181c] border border-amber-500/30 hover:border-amber-400 transition">
-                <span class="font-semibold text-sm text-white">iPhone 15–17 Pro Max</span>
-                <small class="text-xs text-amber-300 font-semibold">+ Free AirPods</small>
-              </a>
-            </li>
-          </ul>
-        </div>
-
-        <!-- Column 2: Shop by Condition -->
-        <div class="col-span-3 border-l border-white/10 pl-6">
-          <p class="text-xs font-bold uppercase tracking-widest text-amber-400 mb-4">Shop by Condition</p>
-          <ul class="space-y-2.5">
-            <li>
-              <a href="#catalog" data-filter-cond="brand-new" class="mega-filter-link flex items-center gap-3 p-2.5 rounded-xl hover:bg-white/5 transition">
-                <span class="dot-sealed"></span>
-                <div>
-                  <div class="text-sm font-semibold text-white">Brand New Sealed</div>
-                  <div class="text-xs text-zinc-400">Complimentary AirPods</div>
-                </div>
-              </a>
-            </li>
-            <li>
-              <a href="#catalog" data-filter-cond="pre-owned" class="mega-filter-link flex items-center gap-3 p-2.5 rounded-xl hover:bg-white/5 transition">
-                <span class="dot-preowned"></span>
-                <div>
-                  <div class="text-sm font-semibold text-white">Pre-Owned 30-Point Tested</div>
-                  <div class="text-xs text-zinc-400">Face ID &amp; battery verified</div>
-                </div>
-              </a>
-            </li>
-            <li>
-              <a href="#catalog" data-filter-cond="all" class="mega-filter-link flex items-center gap-3 p-2.5 rounded-xl hover:bg-white/5 transition">
-                <span class="dot-all"></span>
-                <div>
-                  <div class="text-sm font-semibold text-white">All iPhones (27 Models)</div>
-                  <div class="text-xs text-zinc-400">Full Geetech ZA range</div>
-                </div>
-              </a>
-            </li>
-          </ul>
-        </div>
-
-        <!-- Column 3: Concierge & Help -->
-        <div class="col-span-3 border-l border-white/10 pl-6">
-          <p class="text-xs font-bold uppercase tracking-widest text-amber-400 mb-4">Concierge &amp; Help</p>
-          <ul class="space-y-2 text-sm">
-            <li><a href="santa-tech.html" class="mega-close-link block p-2 rounded-lg text-amber-300 font-semibold hover:text-amber-200 hover:bg-amber-500/10 transition">Chat with Santa Tech AI</a></li>
-            <li><a href="#repairs" class="mega-close-link block p-2 rounded-lg text-zinc-300 hover:text-white hover:bg-white/5 transition">Screen, Battery &amp; Housing Swaps</a></li>
-            <li><a href="#delivery" class="mega-close-link block p-2 rounded-lg text-zinc-300 hover:text-white hover:bg-white/5 transition">Delivery &amp; FNB Business EFT</a></li>
-            <li class="pt-2">
-              <a href="santa-tech.html" class="inline-flex items-center justify-center w-full py-2.5 px-4 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 font-bold text-xs transition">
-                Open Santa Tech AI Chat
-              </a>
-            </li>
-          </ul>
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+        <p class="text-xs font-bold uppercase tracking-widest text-amber-400 mb-4">Choose what you want to shop</p>
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
+          <a href="#catalog" data-menu-category="iphones" class="category-menu-link rounded-xl border border-amber-400/40 bg-amber-500/10 p-4 hover:bg-amber-500/20 transition"><span class="text-2xl">📱</span><span class="block text-sm font-bold text-white mt-2">iPhones</span><span class="block text-xs text-zinc-400 mt-1">Brand new &amp; pre-owned</span></a>
+          <a href="#catalog" data-menu-category="airpods" class="category-menu-link rounded-xl border border-white/10 bg-[#18181c] p-4 hover:border-amber-400/50 transition"><span class="text-2xl">🎧</span><span class="block text-sm font-bold text-white mt-2">AirPods &amp; Earbuds</span></a>
+          <a href="#catalog" data-menu-category="smartwatches" class="category-menu-link rounded-xl border border-white/10 bg-[#18181c] p-4 hover:border-amber-400/50 transition"><span class="text-2xl">⌚</span><span class="block text-sm font-bold text-white mt-2">Smartwatches</span></a>
+          <a href="#catalog" data-menu-category="speakers" class="category-menu-link rounded-xl border border-white/10 bg-[#18181c] p-4 hover:border-amber-400/50 transition"><span class="text-2xl">🔊</span><span class="block text-sm font-bold text-white mt-2">Speakers</span></a>
+          <a href="#catalog" data-menu-category="chargers" class="category-menu-link rounded-xl border border-white/10 bg-[#18181c] p-4 hover:border-amber-400/50 transition"><span class="text-2xl">🔌</span><span class="block text-sm font-bold text-white mt-2">Chargers &amp; Cables</span></a>
+          <a href="#catalog" data-menu-category="power-banks" class="category-menu-link rounded-xl border border-white/10 bg-[#18181c] p-4 hover:border-amber-400/50 transition"><span class="text-2xl">🔋</span><span class="block text-sm font-bold text-white mt-2">Power Banks</span></a>
+          <a href="#catalog" data-menu-category="accessories" class="category-menu-link rounded-xl border border-white/10 bg-[#18181c] p-4 hover:border-amber-400/50 transition"><span class="text-2xl">📦</span><span class="block text-sm font-bold text-white mt-2">Accessories</span></a>
+          <a href="#catalog" data-menu-category="gaming" class="category-menu-link rounded-xl border border-white/10 bg-[#18181c] p-4 hover:border-amber-400/50 transition"><span class="text-2xl">🎮</span><span class="block text-sm font-bold text-white mt-2">Gaming</span></a>
+          <a href="#catalog" data-menu-category="all" class="category-menu-link rounded-xl border border-white/10 bg-[#18181c] p-4 hover:border-amber-400/50 transition"><span class="text-2xl">🛍️</span><span class="block text-sm font-bold text-white mt-2">All Products</span></a>
         </div>
       </div>
     </div>
 
     <!-- MOBILE DRAWER MENU -->
     <div id="mobileDrawer" class="hidden lg:hidden border-t border-white/10 bg-[#111114] px-4 pt-4 pb-6 space-y-2 max-h-[82vh] overflow-y-auto">
-      <a href="#gift-guide" class="mobile-nav-link block px-3.5 py-2.5 rounded-xl bg-amber-500/15 text-amber-300 font-promo uppercase tracking-wider font-bold text-sm">Dezemba Gift Guide</a>
-      <a href="santa-tech.html" class="mobile-nav-link block px-3.5 py-2.5 rounded-xl bg-[#18181c] border border-amber-500/30 text-amber-300 font-semibold text-sm">Chat with Santa Tech AI</a>
-      <a href="#catalog" data-filter-cond="pre-owned" class="mobile-nav-link mega-filter-link block px-3.5 py-2.5 rounded-xl text-zinc-200 hover:bg-white/5 font-medium text-sm">Pre-Owned iPhones (18)</a>
-      <a href="#catalog" data-filter-cond="brand-new" class="mobile-nav-link mega-filter-link block px-3.5 py-2.5 rounded-xl text-zinc-200 hover:bg-white/5 font-medium text-sm">Brand New Sealed + Free AirPods (9)</a>
+      <button type="button" id="mobileCategoryToggle" aria-expanded="false" aria-controls="mobileCategoryMenu" class="w-full flex items-center justify-between px-4 py-3 rounded-xl bg-amber-400 text-zinc-950 font-bold text-sm">Shop Categories <span>⌄</span></button>
+      <div id="mobileCategoryMenu" class="hidden grid grid-cols-2 gap-2 rounded-xl border border-white/10 bg-[#18181c] p-3">
+        <a href="#catalog" data-menu-category="iphones" class="mobile-nav-link category-menu-link rounded-lg p-2.5 text-sm font-semibold text-white hover:bg-white/10">📱 iPhones</a>
+        <a href="#catalog" data-menu-category="airpods" class="mobile-nav-link category-menu-link rounded-lg p-2.5 text-sm font-semibold text-white hover:bg-white/10">🎧 AirPods &amp; Earbuds</a>
+        <a href="#catalog" data-menu-category="smartwatches" class="mobile-nav-link category-menu-link rounded-lg p-2.5 text-sm font-semibold text-white hover:bg-white/10">⌚ Smartwatches</a>
+        <a href="#catalog" data-menu-category="speakers" class="mobile-nav-link category-menu-link rounded-lg p-2.5 text-sm font-semibold text-white hover:bg-white/10">🔊 Speakers</a>
+        <a href="#catalog" data-menu-category="chargers" class="mobile-nav-link category-menu-link rounded-lg p-2.5 text-sm font-semibold text-white hover:bg-white/10">🔌 Chargers &amp; Cables</a>
+        <a href="#catalog" data-menu-category="power-banks" class="mobile-nav-link category-menu-link rounded-lg p-2.5 text-sm font-semibold text-white hover:bg-white/10">🔋 Power Banks</a>
+        <a href="#catalog" data-menu-category="accessories" class="mobile-nav-link category-menu-link rounded-lg p-2.5 text-sm font-semibold text-white hover:bg-white/10">📦 Accessories</a>
+        <a href="#catalog" data-menu-category="gaming" class="mobile-nav-link category-menu-link rounded-lg p-2.5 text-sm font-semibold text-white hover:bg-white/10">🎮 Gaming</a>
+        <a href="#catalog" data-menu-category="all" class="mobile-nav-link category-menu-link col-span-2 rounded-lg p-2.5 text-sm font-bold text-amber-300 hover:bg-white/10">🛍️ All Products</a>
+      </div>
       <a href="#repairs" class="mobile-nav-link block px-3.5 py-2.5 rounded-xl text-zinc-200 hover:bg-white/5 font-medium text-sm">Repairs &amp; Makeovers</a>
       <a href="#delivery" class="mobile-nav-link block px-3.5 py-2.5 rounded-xl text-zinc-200 hover:bg-white/5 font-medium text-sm">Delivery &amp; FNB Business EFT</a>
       <a href="#game" class="mobile-nav-link block px-3.5 py-2.5 rounded-xl text-zinc-200 hover:bg-white/5 font-medium text-sm">Geetech Drive Game</a>
@@ -719,7 +642,7 @@
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex flex-wrap items-end justify-between gap-4 mb-7">
           <div><span class="inline-block text-xs font-bold uppercase tracking-widest text-amber-300 bg-amber-500/10 border border-amber-500/25 px-3 py-1 rounded-full mb-3">Limited-time offers</span><h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white">🔥 Specials for today</h2><p class="text-zinc-400 text-sm mt-2">Hand-picked Geetech deals, available for a limited time.</p></div>
-          <a href="#catalog" class="text-amber-300 text-sm font-bold hover:underline">Shop all iPhones ↓</a>
+          <a href="#catalog" class="text-amber-300 text-sm font-bold hover:underline">Shop all products ↓</a>
         </div>
         <div id="homepageSpecialsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
       </div>
@@ -1863,14 +1786,9 @@
           ? "bg-[radial-gradient(circle_at_50%_40%,_#ffffff_0%,_#e4e4e7_100%)]"
           : "bg-[radial-gradient(circle_at_center,_rgba(245,158,11,0.14),_#18181c_75%)]";
 
-        var galleryImages = (Array.isArray(p.images) ? p.images : []).filter(Boolean);
-        if (p.img && galleryImages.indexOf(p.img) < 0) galleryImages.unshift(p.img);
-        if (!galleryImages.length && p.img) galleryImages = [p.img];
-        var primaryImage = galleryImages[0] || p.img || "iPhone%2017.jpg";
-        var galleryThumbs = galleryImages.length > 1 ? '<div class="flex justify-center gap-2 mt-2">' + galleryImages.slice(0, 8).map(function(url, index){return '<button type="button" class="product-gallery-thumb rounded-lg border ' + (index===0?'border-amber-400':'border-zinc-300') + ' bg-white p-1" data-gallery-thumb="' + catalogText(url) + '" aria-label="View product photo ' + (index+1) + '"><img src="' + catalogText(url) + '" alt="" loading="lazy" class="w-10 h-10 object-contain"></button>';}).join('') + '</div>' : '';
-        var visualHTML = '<div class="relative flex flex-col items-center justify-center min-h-48">' +
-          '<img data-gallery-main src="' + primaryImage + '" alt="' + p.model + '" loading="lazy" class="product-photo h-44 w-auto max-w-[85%] object-contain mix-blend-multiply drop-shadow-md" />' +
-          '<div class="product-svg-fallback hidden">' + svgFallback + '</div>' + galleryThumbs +
+        var visualHTML = '<div class="relative flex items-center justify-center h-48">' +
+          '<img src="' + (p.img || "iPhone%2017.jpg") + '" alt="' + p.model + '" loading="lazy" class="product-photo h-44 w-auto max-w-[85%] object-contain mix-blend-multiply drop-shadow-md" />' +
+          '<div class="product-svg-fallback hidden">' + svgFallback + '</div>' +
         '</div>';
 
         var pointsHTML = p.points.map(function (pt) {
@@ -1904,11 +1822,7 @@
                   '<span>Specs &amp; 30-Point Check</span>' +
                   '<span class="text-amber-400 group-open:rotate-180 transition-transform">▾</span>' +
                 '</summary>' +
-                '<div class="px-3.5 pb-3 pt-1.5 border-t border-white/10 space-y-3">' +
-                  (p.detailSpecs && p.detailSpecs.length ? '<div><p class="text-[10px] uppercase tracking-wider text-amber-300 font-bold mb-1">Detailed specifications</p><ul class="space-y-1 text-xs text-zinc-300">' + p.detailSpecs.map(function(x){return '<li>• ' + x + '</li>';}).join('') + '</ul></div>' : '') +
-                  (p.conditionNotes ? '<div><p class="text-[10px] uppercase tracking-wider text-amber-300 font-bold mb-1">Condition notes</p><p class="text-xs text-zinc-300">' + p.conditionNotes + '</p></div>' : '') +
-                  (pointsHTML ? '<ul class="space-y-1.5 text-xs text-zinc-300">' + pointsHTML + '</ul>' : '') +
-                '</div>' +
+                '<ul class="px-3.5 pb-3 pt-1.5 space-y-1.5 text-xs text-zinc-300 border-t border-white/10">' + pointsHTML + '</ul>' +
               '</details>' +
             '</div>' +
           '</div>' +
@@ -1961,14 +1875,6 @@
 
         catalogGrid.innerHTML = filtered.map(buildProductCard).join("");
 
-        catalogGrid.querySelectorAll("[data-gallery-thumb]").forEach(function (thumb) {
-          thumb.addEventListener("click", function () {
-            var card = thumb.closest("article");
-            var main = card && card.querySelector("[data-gallery-main]");
-            if (main) { main.src = thumb.getAttribute("data-gallery-thumb"); main.classList.remove("hidden"); var fallback = main.nextElementSibling; if (fallback) fallback.classList.add("hidden"); }
-            thumb.parentElement.querySelectorAll("[data-gallery-thumb]").forEach(function (other) { other.classList.toggle("border-amber-400", other === thumb); other.classList.toggle("border-zinc-300", other !== thumb); });
-          });
-        });
         catalogGrid.querySelectorAll(".product-photo").forEach(function (imgEl) {
           function swapToSvg() {
             imgEl.classList.add("hidden");
@@ -2022,6 +1928,23 @@
         });
       });
 
+      // Header category links select the matching catalogue filter.
+      document.querySelectorAll("[data-menu-category]").forEach(function (link) {
+        link.addEventListener("click", function () {
+          var categoryButton = document.querySelector('[data-shop-category="' + link.dataset.menuCategory + '"]');
+          if (categoryButton) categoryButton.click();
+          closeAllMenus();
+          var mobileCategoryMenu = document.getElementById("mobileCategoryMenu");
+          var mobileCategoryToggle = document.getElementById("mobileCategoryToggle");
+          if (mobileCategoryMenu) mobileCategoryMenu.classList.add("hidden");
+          if (mobileCategoryToggle) mobileCategoryToggle.setAttribute("aria-expanded", "false");
+          if (mobileDrawer) mobileDrawer.classList.add("hidden");
+          if (mobileMenuBtn) mobileMenuBtn.setAttribute("aria-expanded", "false");
+          var catalog = document.getElementById("catalog");
+          if (catalog) catalog.scrollIntoView({behavior:"smooth", block:"start"});
+        });
+      });
+
       if (catalogSearch) {
         catalogSearch.addEventListener("input", function (e) {
           currentSearch = e.target.value;
@@ -2064,9 +1987,6 @@
           spec: catalogText(d.spec || "Storage / specifications not specified"),
           badge: catalogText(d.badge || (cond === "brand-new" ? "Brand New" : "Pre-Owned")),
           img: catalogText(img),
-          images: (Array.isArray(d.images) ? d.images : []).map(function (url) { return String(url || "").trim(); }).filter(function (url) { return /^(https?:\/\/|\/|\.\.?\/)/i.test(url); }).slice(0, 8),
-          detailSpecs: Array.isArray(d.detailSpecs) ? d.detailSpecs.map(catalogText) : [],
-          conditionNotes: catalogText(d.conditionNotes || ""),
           shape: ["single", "diag", "pill"].indexOf(d.shape) >= 0 ? d.shape : "single",
           c: Array.isArray(d.c) && d.c.length >= 2 && d.c.slice(0,2).every(function(x){return /^#[0-9a-f]{6}$/i.test(String(x));}) ? d.c.slice(0,2) : ["#d4d4d8", "#71717a"],
           desc: catalogText(d.desc || d.description || "Contact Geetech ZA for more details."),
@@ -2130,6 +2050,15 @@
 
       var mobileMenuBtn = document.getElementById("mobileMenuBtn");
       var mobileDrawer = document.getElementById("mobileDrawer");
+      var mobileCategoryToggle = document.getElementById("mobileCategoryToggle");
+      var mobileCategoryMenu = document.getElementById("mobileCategoryMenu");
+      if (mobileCategoryToggle && mobileCategoryMenu) {
+        mobileCategoryToggle.addEventListener("click", function () {
+          var opening = mobileCategoryMenu.classList.contains("hidden");
+          mobileCategoryMenu.classList.toggle("hidden", !opening);
+          mobileCategoryToggle.setAttribute("aria-expanded", opening ? "true" : "false");
+        });
+      }
 
       function closeAllMenus() {
         if (megaPanel) megaPanel.classList.add("hidden");
