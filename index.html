@@ -642,7 +642,7 @@
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex flex-wrap items-end justify-between gap-4 mb-7">
           <div><span class="inline-block text-xs font-bold uppercase tracking-widest text-amber-300 bg-amber-500/10 border border-amber-500/25 px-3 py-1 rounded-full mb-3">Limited-time offers</span><h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white">🔥 Specials for today</h2><p class="text-zinc-400 text-sm mt-2">Hand-picked Geetech deals, available for a limited time.</p></div>
-          <a href="#catalog" class="text-amber-300 text-sm font-bold hover:underline">Shop all products ↓</a>
+          <a href="#catalog" class="text-amber-300 text-sm font-bold hover:underline">Shop all iPhones ↓</a>
         </div>
         <div id="homepageSpecialsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
       </div>
@@ -1246,7 +1246,7 @@
       if (!o || o.paymentStatus !== 'Paid') { toast('A receipt is available only after payment has been confirmed.'); return; }
       var w = window.open('', '_blank', 'width=850,height=700');
       if (!w) { toast('Please allow pop-ups for Geetech ZA to print your receipt.'); return; }
-      var rows = (Array.isArray(o.items) ? o.items : []).map(function(i) { var qty=Number(i.qty||1), unit=Number(i.unitPrice||0), line=(i.lineTotal!=null?Number(i.lineTotal):unit*qty); return '<tr><td>'+safe(i.model)+'<small>'+safe(i.spec||'')+'</small></td><td>'+safe(qty)+'</td><td>'+money(unit)+'</td><td>'+money(line)+'</td></tr>'; }).join('');
+      var rows = (Array.isArray(o.items) ? o.items : []).map(function(i) { var qty=Number(i.qty||1), unit=Number(i.unitPrice||0), line=(i.lineTotal!=null?Number(i.lineTotal):unit*qty); return '<tr><td>'+safe(i.model)+'<small>'+safe(i.spec||'')+(i.colour?' · Colour: '+safe(i.colour):'')+'</small></td><td>'+safe(qty)+'</td><td>'+money(unit)+'</td><td>'+money(line)+'</td></tr>'; }).join('');
       w.onload=function(){w.print();};
       var html = '<!doctype html><html><head><meta charset="utf-8"><title>Geetech ZA Receipt '+safe(o.orderNumber||o.id)+'</title><style>body{font-family:Arial,sans-serif;color:#171717;margin:0;padding:36px}.receipt{max-width:760px;margin:auto}.top{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:3px solid #d99a18;padding-bottom:18px}.brand{font-size:25px;font-weight:800;letter-spacing:1px}.muted{color:#666;font-size:12px;line-height:1.6}.paid{color:#087443;border:1px solid #087443;padding:7px 12px;border-radius:20px;font-weight:bold;font-size:12px}.heading{margin:28px 0 8px;font-size:24px}.details{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:22px 0}.detail{background:#f5f5f5;padding:13px;border-radius:8px;font-size:13px;line-height:1.7}table{width:100%;border-collapse:collapse;margin-top:20px}th,td{text-align:left;padding:12px 8px;border-bottom:1px solid #ddd;font-size:13px}th{background:#f4f4f4}td small{display:block;color:#777;margin-top:4px}.total{text-align:right;font-size:20px;font-weight:bold;margin-top:22px}.foot{border-top:1px solid #ddd;margin-top:38px;padding-top:16px;text-align:center;color:#666;font-size:12px}@media print{body{padding:0}.receipt{max-width:none}}</style></head><body><main class="receipt"><header class="top"><div><div class="brand">GEETECH ZA</div><div class="muted">2 Constance Avenue, Homelake, Randfontein, 1759<br>WhatsApp: 076 453 3222 · Email: geetechza@gmail.com</div></div><span class="paid">PAYMENT RECEIVED · PAID</span></header><h1 class="heading">PAYMENT RECEIPT</h1><div class="muted">Receipt / Order No: <b>'+safe(o.orderNumber||o.id)+'</b></div><section class="details"><div class="detail"><b>RECEIVED FROM</b><br>'+safe(o.customerName||'Customer')+'<br>'+safe(o.email||'')+'<br>'+safe(o.phone||'')+'</div><div class="detail"><b>ORDER DETAILS</b><br>Order date: '+safe(gtReceiptDate(o.createdAt))+'<br>Payment method: '+safe(o.paymentMethod||'EFT')+'<br>Fulfilment: '+safe(o.fulfilment||'Not specified')+'<br>Address / branch: '+safe(o.address||'Not supplied')+'</div></section><table><thead><tr><th>DESCRIPTION</th><th>QTY</th><th>UNIT PRICE</th><th>AMOUNT</th></tr></thead><tbody>'+rows+'</tbody></table><div class="total">TOTAL PAID: '+money(o.total)+'</div><div class="foot"><b>Thank you for shopping with Geetech ZA!</b><br>This receipt confirms that payment for the above order has been marked as received by Geetech ZA.<br>Geetech ZA · Customer Payment Receipt</div></main></body></html>';
       w.document.open(); w.document.write(html); w.document.close();
@@ -1254,7 +1254,7 @@
     function cartTotal() { return cart.reduce(function(a,x){return a + x.price*x.qty;},0); }
     function cartMarkup() {
       if (!cart.length) return '<div class="text-center py-10"><div class="text-4xl mb-3">🛒</div><h3 class="text-white font-bold text-lg">Your cart is empty</h3><p class="text-zinc-400 text-sm mt-2">Add an iPhone from the catalogue to get started.</p><button data-gt-shop class="mt-5 bg-amber-500 text-zinc-950 font-bold px-5 py-3 rounded-xl">Continue Shopping</button></div>';
-      return '<div class="space-y-3">' + cart.map(function(x,i){return '<div class="flex gap-3 items-center bg-[#18181c] border border-white/10 rounded-2xl p-3"><div class="w-14 h-16 rounded-xl bg-white flex items-center justify-center overflow-hidden shrink-0">' + (x.image ? '<img src="'+safe(x.image)+'" class="max-h-full max-w-full object-contain" alt="">' : '<span class="text-2xl">📱</span>') + '</div><div class="min-w-0 flex-1"><div class="text-white font-bold">'+safe(x.model)+'</div><div class="text-zinc-400 text-xs">'+safe(x.spec)+'</div><div class="text-amber-400 font-bold mt-1">'+money(x.price)+'</div></div><div class="flex items-center gap-2"><button data-qty="-1" data-index="'+i+'" class="w-8 h-8 rounded-lg bg-white/10 text-white">−</button><span class="text-white text-sm w-4 text-center">'+x.qty+'</span><button data-qty="1" data-index="'+i+'" class="w-8 h-8 rounded-lg bg-white/10 text-white">+</button><button data-remove="'+i+'" class="text-red-300 px-1" aria-label="Remove">✕</button></div></div>';}).join('') +
+      return '<div class="space-y-3">' + cart.map(function(x,i){return '<div class="flex gap-3 items-center bg-[#18181c] border border-white/10 rounded-2xl p-3"><div class="w-14 h-16 rounded-xl bg-white flex items-center justify-center overflow-hidden shrink-0">' + (x.image ? '<img src="'+safe(x.image)+'" class="max-h-full max-w-full object-contain" alt="">' : '<span class="text-2xl">📱</span>') + '</div><div class="min-w-0 flex-1"><div class="text-white font-bold">'+safe(x.model)+'</div><div class="text-zinc-400 text-xs">'+safe(x.spec)+(x.colour?' · Colour: '+safe(x.colour):'')+'</div><div class="text-amber-400 font-bold mt-1">'+money(x.price)+'</div></div><div class="flex items-center gap-2"><button data-qty="-1" data-index="'+i+'" class="w-8 h-8 rounded-lg bg-white/10 text-white">−</button><span class="text-white text-sm w-4 text-center">'+x.qty+'</span><button data-qty="1" data-index="'+i+'" class="w-8 h-8 rounded-lg bg-white/10 text-white">+</button><button data-remove="'+i+'" class="text-red-300 px-1" aria-label="Remove">✕</button></div></div>';}).join('') +
       '<div class="border-t border-white/10 pt-4 flex justify-between text-white"><span class="font-semibold">Subtotal</span><strong class="text-2xl text-amber-400">'+money(cartTotal())+'</strong></div><p class="text-xs text-zinc-400">Courier or counter-collection fees, if applicable, will be confirmed before payment.</p><button id="gtCheckoutBtn" class="w-full bg-amber-500 hover:bg-amber-400 text-zinc-950 font-extrabold py-3.5 rounded-xl">Proceed to Checkout</button></div>';
     }
     function showCart() { openPanel('Your Shopping Cart', cartMarkup()); }
@@ -1270,7 +1270,7 @@
     function orderCard(doc, admin) {
       var o=doc.data(), status=String(o.status || 'Awaiting EFT'), paid=o.paymentStatus==='Paid';
       gtReceiptOrders[doc.id]=Object.assign({id:doc.id},o);
-      return '<div class="bg-[#18181c] border border-white/10 rounded-2xl p-4 mb-3"><div class="flex justify-between gap-3"><strong class="text-white">'+safe(o.orderNumber || doc.id)+'</strong><span class="text-amber-300 text-xs font-bold">'+safe(status)+'</span></div><p class="text-zinc-400 text-xs mt-2">'+safe(o.createdAt && o.createdAt.toDate ? o.createdAt.toDate().toLocaleString('en-ZA') : 'Just placed')+'</p><p class="text-white text-sm mt-2">'+(o.items||[]).map(function(i){return safe(i.qty)+' × '+safe(i.model);}).join('<br>')+'</p><div class="text-amber-400 font-extrabold mt-2">'+money(o.total)+'</div><p class="text-zinc-400 text-xs mt-1">'+safe(o.customerName)+' · '+safe(o.phone)+' · '+safe(o.fulfilment)+' · EFT</p>'+(admin ? '<div class="flex gap-2 mt-3"><select data-order-status="'+safe(doc.id)+'" class="min-w-0 flex-1 bg-zinc-950 border border-white/15 rounded-lg px-2 py-2 text-white text-xs"><option '+(status==='Awaiting EFT'?'selected':'')+'>Awaiting EFT</option><option '+(status==='Paid'?'selected':'')+'>Paid</option><option '+(status==='Processing'?'selected':'')+'>Processing</option><option '+(status==='Dispatched'?'selected':'')+'>Dispatched</option><option '+(status==='Collected'?'selected':'')+'>Collected</option><option '+(status==='Cancelled'?'selected':'')+'>Cancelled</option></select><button data-save-status="'+safe(doc.id)+'" class="bg-amber-500 text-zinc-950 font-bold text-xs px-3 rounded-lg">Update</button></div>'+(paid?'<button data-gt-receipt="'+safe(doc.id)+'" class="w-full mt-3 bg-emerald-700 text-white font-bold text-sm py-3 rounded-xl">Print / Download Paid Receipt</button>':'') : (paid ? '<button data-gt-receipt="'+safe(doc.id)+'" class="w-full mt-3 bg-emerald-700 text-white font-bold text-sm py-3 rounded-xl">Download Paid Receipt</button>' : '<a class="inline-block mt-3 text-xs text-emerald-300 underline" target="_blank" rel="noopener" href="https://wa.me/27764533222?text='+encodeURIComponent('Hi Geetech ZA, proof of payment for order '+(o.orderNumber||doc.id)+'.')+'">Send EFT proof on WhatsApp</a>'))+'</div>';
+      return '<div class="bg-[#18181c] border border-white/10 rounded-2xl p-4 mb-3"><div class="flex justify-between gap-3"><strong class="text-white">'+safe(o.orderNumber || doc.id)+'</strong><span class="text-amber-300 text-xs font-bold">'+safe(status)+'</span></div><p class="text-zinc-400 text-xs mt-2">'+safe(o.createdAt && o.createdAt.toDate ? o.createdAt.toDate().toLocaleString('en-ZA') : 'Just placed')+'</p><p class="text-white text-sm mt-2">'+(o.items||[]).map(function(i){return safe(i.qty)+' × '+safe(i.model)+(i.colour?' — '+safe(i.colour):'');}).join('<br>')+'</p><div class="text-amber-400 font-extrabold mt-2">'+money(o.total)+'</div><p class="text-zinc-400 text-xs mt-1">'+safe(o.customerName)+' · '+safe(o.phone)+' · '+safe(o.fulfilment)+' · '+safe(o.paymentMethod||'EFT')+'</p>'+(admin ? '<div class="flex gap-2 mt-3"><select data-order-status="'+safe(doc.id)+'" class="min-w-0 flex-1 bg-zinc-950 border border-white/15 rounded-lg px-2 py-2 text-white text-xs"><option '+(status==='Awaiting EFT'?'selected':'')+'>Awaiting EFT</option><option '+(status==='Paid'?'selected':'')+'>Paid</option><option '+(status==='Processing'?'selected':'')+'>Processing</option><option '+(status==='Dispatched'?'selected':'')+'>Dispatched</option><option '+(status==='Collected'?'selected':'')+'>Collected</option><option '+(status==='Cancelled'?'selected':'')+'>Cancelled</option></select><button data-save-status="'+safe(doc.id)+'" class="bg-amber-500 text-zinc-950 font-bold text-xs px-3 rounded-lg">Update</button></div>'+(paid?'<button data-gt-receipt="'+safe(doc.id)+'" class="w-full mt-3 bg-emerald-700 text-white font-bold text-sm py-3 rounded-xl">Print / Download Paid Receipt</button>':'') : (paid ? '<button data-gt-receipt="'+safe(doc.id)+'" class="w-full mt-3 bg-emerald-700 text-white font-bold text-sm py-3 rounded-xl">Download Paid Receipt</button>' : '<a class="inline-block mt-3 text-xs text-emerald-300 underline" target="_blank" rel="noopener" href="https://wa.me/27764533222?text='+encodeURIComponent('Hi Geetech ZA, proof of payment for order '+(o.orderNumber||doc.id)+'.')+'">Send EFT proof on WhatsApp</a>'))+'</div>';
     }
     function showOrders(admin) {
       if (!db || !currentUser) return;
@@ -1281,7 +1281,7 @@
     function showCheckout() {
       if (!cart.length) return toast('Your cart is empty.');
       if (!currentUser) { closePanel(); showAccount(); toast('Please sign in before checkout.'); return; }
-      openPanel('Checkout · EFT Payment', '<form id="gtCheckoutForm" class="space-y-4"><div class="bg-[#18181c] rounded-2xl p-4"><div class="flex justify-between text-zinc-300 text-sm"><span>Items ('+cart.reduce(function(a,x){return a+x.qty;},0)+')</span><strong class="text-white">'+money(cartTotal())+'</strong></div><div class="flex justify-between text-white font-bold mt-3"><span>Order total</span><strong class="text-amber-400 text-xl">'+money(cartTotal())+'</strong></div></div><label class="block text-sm text-zinc-300">Full name<input name="name" required value="'+safe(currentUser.displayName||'')+'" class="mt-1 w-full bg-[#18181c] border border-white/15 rounded-xl px-4 py-3 text-white"></label><label class="block text-sm text-zinc-300">Contact number<input name="phone" required type="tel" placeholder="e.g. 076 000 0000" class="mt-1 w-full bg-[#18181c] border border-white/15 rounded-xl px-4 py-3 text-white"></label><label class="block text-sm text-zinc-300">Fulfilment<select name="fulfilment" id="gtFulfilment" class="mt-1 w-full bg-[#18181c] border border-white/15 rounded-xl px-4 py-3 text-white"><option value="Collection - Homelake, Randfontein">Collect in Randfontein</option><option value="Door-to-door courier">Door-to-door courier</option><option value="PostNet counter collection">PostNet counter collection</option><option value="Paxi / PEP collection">Paxi / PEP collection</option></select></label><label class="block text-sm text-zinc-300">Delivery address / branch details (if applicable)<textarea name="address" rows="2" class="mt-1 w-full bg-[#18181c] border border-white/15 rounded-xl px-4 py-3 text-white" placeholder="Enter delivery address or preferred branch"></textarea></label><label class="block text-sm text-zinc-300">Order notes (optional)<textarea name="notes" rows="2" class="mt-1 w-full bg-[#18181c] border border-white/15 rounded-xl px-4 py-3 text-white"></textarea></label><div class="bg-amber-500/10 border border-amber-500/30 rounded-xl p-4 text-xs text-zinc-200"><strong class="text-amber-300">FNB EFT · Geetech Electronic Store</strong><p class="mt-2">Account: 63139188593 · Branch: 250655</p><p>Use your name + order number as payment reference. Do not send cash or card details through this form. Your order remains awaiting payment until Geetech verifies the EFT.</p></div><button class="w-full bg-amber-500 hover:bg-amber-400 text-zinc-950 font-extrabold py-3.5 rounded-xl">Place Order &amp; Get EFT Reference</button><p id="gtCheckoutError" class="text-red-300 text-sm"></p></form>');
+      openPanel('Checkout · Choose Payment', '<form id="gtCheckoutForm" class="space-y-4"><div class="bg-[#18181c] rounded-2xl p-4"><div class="flex justify-between text-zinc-300 text-sm"><span>Items ('+cart.reduce(function(a,x){return a+x.qty;},0)+')</span><strong class="text-white">'+money(cartTotal())+'</strong></div><div class="flex justify-between text-white font-bold mt-3"><span>Order total</span><strong class="text-amber-400 text-xl">'+money(cartTotal())+'</strong></div></div><label class="block text-sm text-zinc-300">Full name<input name="name" required value="'+safe(currentUser.displayName||'')+'" class="mt-1 w-full bg-[#18181c] border border-white/15 rounded-xl px-4 py-3 text-white"></label><label class="block text-sm text-zinc-300">Contact number<input name="phone" required type="tel" placeholder="e.g. 076 000 0000" class="mt-1 w-full bg-[#18181c] border border-white/15 rounded-xl px-4 py-3 text-white"></label><label class="block text-sm text-zinc-300">Fulfilment<select name="fulfilment" id="gtFulfilment" class="mt-1 w-full bg-[#18181c] border border-white/15 rounded-xl px-4 py-3 text-white"><option value="Collection - Homelake, Randfontein">Collect in Randfontein</option><option value="Door-to-door courier">Door-to-door courier</option><option value="PostNet counter collection">PostNet counter collection</option><option value="Paxi / PEP collection">Paxi / PEP collection</option></select></label><label class="block text-sm text-zinc-300">Delivery address / branch details (if applicable)<textarea name="address" rows="2" class="mt-1 w-full bg-[#18181c] border border-white/15 rounded-xl px-4 py-3 text-white" placeholder="Enter delivery address or preferred branch"></textarea></label><label class="block text-sm text-zinc-300">Order notes (optional)<textarea name="notes" rows="2" class="mt-1 w-full bg-[#18181c] border border-white/15 rounded-xl px-4 py-3 text-white"></textarea></label><div class="bg-[#18181c] border border-white/10 rounded-xl p-4"><strong class="text-white text-sm">Choose payment method</strong><label class="flex items-start gap-3 mt-3 text-sm text-zinc-200"><input type="radio" name="paymentMethod" value="iKhokha" checked class="mt-1 accent-amber-500"><span><strong class="text-amber-300">Pay online with iKhokha</strong><span class="block text-xs text-zinc-400 mt-1">Card and supported online payment options. You will be redirected to iKhokha.</span></span></label><label class="flex items-start gap-3 mt-3 text-sm text-zinc-200"><input type="radio" name="paymentMethod" value="EFT" class="mt-1 accent-amber-500"><span><strong class="text-white">FNB EFT</strong><span class="block text-xs text-zinc-400 mt-1">Pay by bank transfer. Geetech will verify your payment manually.</span></span></label></div><div class="bg-amber-500/10 border border-amber-500/30 rounded-xl p-4 text-xs text-zinc-200"><strong class="text-amber-300">FNB EFT · Geetech Electronic Store</strong><p class="mt-2">Account: 63139188593 · Branch: 250655</p><p>For EFT, use your order number as reference. Your order remains unpaid until Geetech verifies the transfer.</p></div><button id="gtPlaceOrderBtn" class="w-full bg-amber-500 hover:bg-amber-400 text-zinc-950 font-extrabold py-3.5 rounded-xl">Continue to Payment</button><p id="gtCheckoutError" class="text-red-300 text-sm" aria-live="polite"></p></form>');
     }
     document.getElementById('gtAccountBtn').addEventListener('click', showAccount);
     document.getElementById('gtCartBtn').addEventListener('click', showCart);
@@ -1289,10 +1289,10 @@
     overlay.addEventListener('click', function(e){if(e.target===overlay)closePanel();});
     document.addEventListener('keydown', function(e){if(e.key==='Escape'&&!overlay.classList.contains('hidden'))closePanel();});
     document.addEventListener('click', function(e){
-      var add=e.target.closest('.gt-add-cart'); if(add){var model=add.dataset.model, found=cart.find(function(x){return x.model===model && x.spec===add.dataset.spec;}); if(found)found.qty++; else cart.push({model:model,spec:add.dataset.spec,price:priceNumber(add.dataset.price),image:add.dataset.image||'',qty:1}); saveCart(); toast(model+' added to your cart.'); return;}
+      var add=e.target.closest('.gt-add-cart'); if(add){if(add.disabled)return;var model=add.dataset.model,variantId=add.dataset.variantId||'',colour=add.dataset.colour||'',limit=add.dataset.variantStock===''?null:Number(add.dataset.variantStock),found=cart.find(function(x){return x.model===model && x.spec===add.dataset.spec && (x.variantId||'')===variantId;});if(found){if(limit!==null&&found.qty>=limit){toast('Only '+limit+' available in '+colour+'.');return;}found.qty++;}else cart.push({model:model,spec:add.dataset.spec,price:priceNumber(add.dataset.price),image:add.dataset.image||'',qty:1,variantId:variantId,colour:colour,stockQty:limit});saveCart();toast(model+(colour?' · '+colour:'')+' added to your cart.'); return;}
       if(e.target.closest('[data-gt-shop]')){closePanel();document.getElementById('catalog').scrollIntoView({behavior:'smooth'});return;}
       if(e.target.id==='gtCheckoutBtn'){showCheckout();return;}
-      var qty=e.target.closest('[data-qty]'); if(qty){var i=Number(qty.dataset.index);cart[i].qty+=Number(qty.dataset.qty);if(cart[i].qty<1)cart.splice(i,1);saveCart();showCart();return;}
+      var qty=e.target.closest('[data-qty]'); if(qty){var i=Number(qty.dataset.index),delta=Number(qty.dataset.qty);if(delta>0&&cart[i].stockQty!=null&&cart[i].qty>=cart[i].stockQty){toast('Only '+cart[i].stockQty+' available in '+(cart[i].colour||'this option')+'.');return;}cart[i].qty+=delta;if(cart[i].qty<1)cart.splice(i,1);saveCart();showCart();return;}
       var rem=e.target.closest('[data-remove]');if(rem){cart.splice(Number(rem.dataset.remove),1);saveCart();showCart();return;}
       if(e.target.id==='gtGoogle'){var provider=new firebase.auth.GoogleAuthProvider();auth.signInWithPopup(provider).catch(function(err){var el=document.getElementById('gtAuthError');if(el)el.textContent=err.message;});return;}
       if(e.target.id==='gtReset'){var f=document.getElementById('gtAuthForm');if(f&&f.email.value){auth.sendPasswordResetEmail(f.email.value).then(function(){toast('Password reset email sent.');}).catch(function(err){toast(err.message);});}else toast('Enter your email address first.');return;}
@@ -1305,8 +1305,8 @@
     });
     document.addEventListener('submit', function(e){
       if(e.target.id==='gtAuthForm'){e.preventDefault();var f=e.target, mode=e.submitter && e.submitter.dataset.authMode;var promise=mode==='signup'?auth.createUserWithEmailAndPassword(f.email.value.trim(),f.password.value):auth.signInWithEmailAndPassword(f.email.value.trim(),f.password.value);promise.then(function(){toast(mode==='signup'?'Account created.':'Welcome back.');}).catch(function(err){var el=document.getElementById('gtAuthError');if(el)el.textContent=err.message;});}
-      if(e.target.id==='gtCheckoutForm'){e.preventDefault();var f=e.target, err=document.getElementById('gtCheckoutError');var orderRef=db.collection('orders').doc();var orderNumber='GT-'+new Date().getFullYear()+'-'+orderRef.id.slice(0,6).toUpperCase();var order={orderNumber:orderNumber,userId:currentUser.uid,email:currentUser.email||'',customerName:f.name.value.trim(),phone:f.phone.value.trim(),fulfilment:f.fulfilment.value,address:f.address.value.trim(),notes:f.notes.value.trim(),items:cart.map(function(x){return {model:x.model,spec:x.spec,unitPrice:x.price,qty:x.qty,lineTotal:x.price*x.qty};}),total:cartTotal(),paymentMethod:'EFT',paymentStatus:'Awaiting verification',status:'Awaiting EFT',createdAt:firebase.firestore.FieldValue.serverTimestamp()};
-        orderRef.set(order).then(function(){cart=[];saveCart();openPanel('Order Placed', '<div class="text-center py-5"><div class="text-4xl">✓</div><h3 class="text-white text-xl font-extrabold mt-3">Thank you for your order!</h3><p class="text-zinc-400 text-sm mt-2">Your order reference is</p><p class="text-amber-400 text-2xl font-extrabold mt-1">'+safe(orderNumber)+'</p><p class="text-zinc-300 text-sm mt-4">Transfer '+money(order.total)+' to Geetech Electronic Store, FNB account 63139188593, branch 250655. Use '+safe(orderNumber)+' as the payment reference. Your order is not paid until we verify the EFT.</p><a class="block mt-5 bg-[#16a34a] text-white font-bold py-3 rounded-xl" target="_blank" rel="noopener" href="https://wa.me/27764533222?text='+encodeURIComponent('Hi Geetech ZA, I placed order '+orderNumber+' for '+money(order.total)+'. I will send my EFT proof here.')+'">Send EFT proof / contact Geetech</a></div>');}).catch(function(ex){if(err)err.textContent='Could not place order: '+ex.message;});
+      if(e.target.id==='gtCheckoutForm'){e.preventDefault();var f=e.target, err=document.getElementById('gtCheckoutError'), submitBtn=document.getElementById('gtPlaceOrderBtn');if(!currentUser||!db){if(err)err.textContent='Please sign in again before placing your order.';return;}var chosenPayment=f.paymentMethod.value;var orderRef=db.collection('orders').doc();var orderNumber='GT-'+new Date().getFullYear()+'-'+orderRef.id.slice(0,6).toUpperCase();var order={orderNumber:orderNumber,userId:currentUser.uid,email:currentUser.email||'',customerName:f.name.value.trim(),phone:f.phone.value.trim(),fulfilment:f.fulfilment.value,address:f.address.value.trim(),notes:f.notes.value.trim(),items:cart.map(function(x){return {model:x.model,spec:x.spec,colour:x.colour||"",variantId:x.variantId||"",unitPrice:x.price,qty:x.qty,lineTotal:x.price*x.qty};}),total:cartTotal(),paymentMethod:chosenPayment,paymentStatus:'Awaiting verification',status:chosenPayment==='EFT'?'Awaiting EFT':'Awaiting payment',createdAt:firebase.firestore.FieldValue.serverTimestamp()};if(submitBtn){submitBtn.disabled=true;submitBtn.textContent='Creating your order…';}
+        orderRef.set(order).then(function(){if(chosenPayment==='EFT'){cart=[];saveCart();openPanel('Order Placed · EFT', '<div class="text-center py-5"><div class="text-4xl">✓</div><h3 class="text-white text-xl font-extrabold mt-3">Thank you for your order!</h3><p class="text-zinc-400 text-sm mt-2">Your order reference is</p><p class="text-amber-400 text-2xl font-extrabold mt-1">'+safe(orderNumber)+'</p><p class="text-zinc-300 text-sm mt-4">Transfer '+money(order.total)+' to Geetech Electronic Store, FNB account 63139188593, branch 250655. Use '+safe(orderNumber)+' as the payment reference. Your order is not paid until we verify the EFT.</p><a class="block mt-5 bg-[#16a34a] text-white font-bold py-3 rounded-xl" target="_blank" rel="noopener" href="https://wa.me/27764533222?text='+encodeURIComponent('Hi Geetech ZA, I placed order '+orderNumber+' for '+money(order.total)+'. I will send my EFT proof here.')+'">Send EFT proof / contact Geetech</a></div>');return;}return currentUser.getIdToken().then(function(idToken){return fetch('https://geetech-payment-api.given-ngomane24.workers.dev/create-payment',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({orderId:orderRef.id,idToken:idToken})});}).then(function(response){return response.json().then(function(data){if(!response.ok||!data.ok||!data.paylinkUrl)throw new Error(data.error||'Could not start iKhokha payment. Please contact Geetech or choose EFT.');return data;});}).then(function(data){cart=[];saveCart();openPanel('Redirecting to iKhokha', '<div class="text-center py-6"><div class="text-4xl">🔒</div><h3 class="text-white text-xl font-extrabold mt-3">Your order is ready</h3><p class="text-zinc-300 text-sm mt-2">Order '+safe(orderNumber)+' · '+money(order.total)+'</p><p class="text-zinc-400 text-xs mt-3">Taking you to iKhokha’s secure payment page…</p><a id="gtManualPayLink" class="inline-block mt-5 text-amber-300 underline" href="'+safe(data.paylinkUrl)+'">Continue to secure payment</a></div>');window.location.assign(data.paylinkUrl);}).catch(function(ex){if(err){err.textContent='Your order was saved, but the payment link could not be created: '+ex.message+' Your cart has been kept. Please contact Geetech before placing another order.';}if(submitBtn){submitBtn.disabled=false;submitBtn.textContent='Retry Payment Setup';}console.error('Geetech iKhokha checkout:',ex);});}).catch(function(ex){if(err)err.textContent='Could not place order: '+ex.message;if(submitBtn){submitBtn.disabled=false;submitBtn.textContent='Continue to Payment';}});
       }
     });
     if(firebaseReady){auth.onAuthStateChanged(function(user){currentUser=user;var label=document.getElementById('gtAccountLabel');if(label)label.textContent=user?'My Account':'Account';if(user&& !overlay.classList.contains('hidden') && panelTitle.textContent==='Welcome to Geetech ZA')showDashboard();});}
@@ -1766,6 +1766,10 @@
       var catalogSearch = document.getElementById("catalogSearch");
       var catalogTabs = document.querySelectorAll(".catalog-tab");
 
+      function colourSwatch(colour) {
+        var map={"black":"#222222","white":"#f5f5f4","blue":"#60a5fa","green":"#86a98b","pink":"#e9a8bd","yellow":"#facc15","red":"#ef4444","purple":"#a78bfa","natural titanium":"#a8a29e","desert titanium":"#b89b83","blue titanium":"#647b96","black titanium":"#45464a","midnight":"#30343b","starlight":"#e5dfd1","silver":"#d1d5db","gold":"#d6b56e","grey":"#8b929a","gray":"#8b929a","orange":"#f97316"};
+        return map[String(colour||"").toLowerCase()]||"#9ca3af";
+      }
       function buildProductCard(p) {
         var isNew = p.cond === "brand-new";
         var promoActive = Number(p.specialPrice) > 0;
@@ -1786,9 +1790,20 @@
           ? "bg-[radial-gradient(circle_at_50%_40%,_#ffffff_0%,_#e4e4e7_100%)]"
           : "bg-[radial-gradient(circle_at_center,_rgba(245,158,11,0.14),_#18181c_75%)]";
 
-        var visualHTML = '<div class="relative flex items-center justify-center h-48">' +
-          '<img src="' + (p.img || "iPhone%2017.jpg") + '" alt="' + p.model + '" loading="lazy" class="product-photo h-44 w-auto max-w-[85%] object-contain mix-blend-multiply drop-shadow-md" />' +
-          '<div class="product-svg-fallback hidden">' + svgFallback + '</div>' +
+        var galleryImages = (Array.isArray(p.images) ? p.images : []).filter(Boolean);
+        if (p.img && galleryImages.indexOf(p.img) < 0) galleryImages.unshift(p.img);
+        if (!galleryImages.length && p.img) galleryImages = [p.img];
+        var primaryImage = galleryImages[0] || p.img || "iPhone%2017.jpg";
+        var colourVariants = Array.isArray(p.variants) ? p.variants : [];
+        var initialVariant = colourVariants.find(function(v){return Number(v.stockQty)>0;}) || colourVariants[0] || null;
+        if(initialVariant && initialVariant.img) primaryImage = initialVariant.img;
+        var variantTotalStock = colourVariants.length ? colourVariants.reduce(function(sum,v){return sum+Number(v.stockQty||0);},0) : p.stockQty;
+        var colourOptionsHTML = colourVariants.length ? '<div class="mt-4"><p class="text-xs font-bold text-zinc-300 mb-2">Choose colour</p><div class="flex flex-wrap gap-2">' + colourVariants.map(function(v){var chosen=initialVariant&&v.id===initialVariant.id,available=Number(v.stockQty)>0;return '<button type="button" data-colour-choice="'+catalogText(v.id)+'" data-variant-product="'+catalogText(p.firestoreId||'')+'" class="inline-flex items-center gap-2 rounded-full border '+(chosen?'border-amber-400 bg-amber-500/10':'border-white/15 bg-white/5')+' px-3 py-2 text-xs '+(available?'text-white':'text-zinc-500 opacity-60')+'" '+(!available?'disabled aria-disabled="true"':'')+'><span class="w-3.5 h-3.5 rounded-full border border-white/30" style="background:'+colourSwatch(v.colour)+'"></span>'+catalogText(v.colour)+(available?' · '+Number(v.stockQty)+'':' · Sold out')+'</button>';}).join('')+'</div><p class="text-xs text-zinc-400 mt-2" data-colour-selected>Selected: '+catalogText(initialVariant?initialVariant.colour:"")+'</p></div>' : '';
+        var initialVariantStock = initialVariant ? Number(initialVariant.stockQty||0) : p.stockQty;
+        var galleryThumbs = galleryImages.length > 1 ? '<div class="flex justify-center gap-2 mt-2">' + galleryImages.slice(0, 8).map(function(url, index){return '<button type="button" class="product-gallery-thumb rounded-lg border ' + (index===0?'border-amber-400':'border-zinc-300') + ' bg-white p-1" data-gallery-thumb="' + catalogText(url) + '" aria-label="View product photo ' + (index+1) + '"><img src="' + catalogText(url) + '" alt="" loading="lazy" class="w-10 h-10 object-contain"></button>';}).join('') + '</div>' : '';
+        var visualHTML = '<div class="relative flex flex-col items-center justify-center min-h-48">' +
+          '<img data-gallery-main src="' + primaryImage + '" alt="' + p.model + '" loading="lazy" class="product-photo h-44 w-auto max-w-[85%] object-contain mix-blend-multiply drop-shadow-md" />' +
+          '<div class="product-svg-fallback hidden">' + svgFallback + '</div>' + galleryThumbs +
         '</div>';
 
         var pointsHTML = p.points.map(function (pt) {
@@ -1816,13 +1831,18 @@
             '<div class="p-6">' +
               '<h3 class="font-display font-extrabold text-xl text-white">' + p.model + '</h3>' +
               '<div class="text-amber-400 font-semibold text-xs sm:text-sm mt-0.5 mb-3">' + p.spec + '</div>' +
-              '<p class="text-zinc-400 text-sm leading-relaxed">' + p.desc + '</p>' +
+              colourOptionsHTML +
+              '<p class="text-zinc-400 text-sm leading-relaxed mt-3">' + p.desc + '</p>' +
               '<details class="mt-4 group border border-white/10 rounded-xl bg-[#18181c]/70">' +
                 '<summary class="cursor-pointer px-3.5 py-2.5 text-xs font-semibold text-zinc-200 flex items-center justify-between">' +
                   '<span>Specs &amp; 30-Point Check</span>' +
                   '<span class="text-amber-400 group-open:rotate-180 transition-transform">▾</span>' +
                 '</summary>' +
-                '<ul class="px-3.5 pb-3 pt-1.5 space-y-1.5 text-xs text-zinc-300 border-t border-white/10">' + pointsHTML + '</ul>' +
+                '<div class="px-3.5 pb-3 pt-1.5 border-t border-white/10 space-y-3">' +
+                  (p.detailSpecs && p.detailSpecs.length ? '<div><p class="text-[10px] uppercase tracking-wider text-amber-300 font-bold mb-1">Detailed specifications</p><ul class="space-y-1 text-xs text-zinc-300">' + p.detailSpecs.map(function(x){return '<li>• ' + x + '</li>';}).join('') + '</ul></div>' : '') +
+                  (p.conditionNotes ? '<div><p class="text-[10px] uppercase tracking-wider text-amber-300 font-bold mb-1">Condition notes</p><p class="text-xs text-zinc-300">' + p.conditionNotes + '</p></div>' : '') +
+                  (pointsHTML ? '<ul class="space-y-1.5 text-xs text-zinc-300">' + pointsHTML + '</ul>' : '') +
+                '</div>' +
               '</details>' +
             '</div>' +
           '</div>' +
@@ -1831,8 +1851,8 @@
             (promoActive ? '<div class="text-sm text-zinc-500 line-through mt-1">' + (p.price || p.normalPrice || "") + '</div>' : '') +
             '<div class="font-display font-extrabold ' + (hasPrice ? "text-2xl sm:text-3xl text-white" : "text-xl text-amber-400") + ' mt-0.5">' + (hasPrice ? shownPrice : "Ask for price") + '</div>' +
             '<div class="mt-4 space-y-2">' +
-              (p.stockQty !== undefined && p.stockQty !== null ? '<p class="text-xs mb-2 ' + (p.stockQty > 0 ? 'text-emerald-300' : 'text-red-300') + '">' + (p.stockQty > 0 ? (p.stockQty + ' in stock') : 'Out of stock') + '</p>' : '') +
-              (hasPrice && !(p.stockQty !== undefined && p.stockQty !== null && p.stockQty < 1) ? '<button type="button" class="gt-add-cart block w-full text-center bg-amber-500 hover:bg-amber-400 text-zinc-950 font-bold py-3 rounded-xl text-xs sm:text-sm transition" data-model="' + p.model.replace(/"/g, '&quot;') + '" data-spec="' + p.spec.replace(/"/g, '&quot;') + '" data-price="' + (promoActive ? p.specialPrice : p.price) + '" data-image="' + (p.img || '') + '">Add to Cart</button>' : (hasPrice ? '<button type="button" disabled class="block w-full text-center bg-zinc-700 text-zinc-400 font-bold py-3 rounded-xl text-xs sm:text-sm cursor-not-allowed">Out of Stock</button>' : '')) +
+              ((variantTotalStock !== undefined && variantTotalStock !== null) ? '<p data-stock-label class="text-xs mb-2 ' + (Number(initialVariantStock) > 0 ? 'text-emerald-300' : 'text-red-300') + '">' + (Number(initialVariantStock) > 0 ? (initialVariantStock + ' in stock') : 'Out of stock') + '</p>' : '') +
+              (hasPrice && !(variantTotalStock !== undefined && variantTotalStock !== null && Number(initialVariantStock) < 1) ? '<button type="button" class="gt-add-cart block w-full text-center bg-amber-500 hover:bg-amber-400 text-zinc-950 font-bold py-3 rounded-xl text-xs sm:text-sm transition" data-model="' + p.model.replace(/"/g, '&quot;') + '" data-spec="' + p.spec.replace(/"/g, '&quot;') + '" data-price="' + (promoActive ? p.specialPrice : p.price) + '" data-image="' + (initialVariant&&initialVariant.img ? initialVariant.img : (p.img || '')) + '" data-variant-id="' + (initialVariant?catalogText(initialVariant.id):'') + '" data-colour="' + (initialVariant?catalogText(initialVariant.colour):'') + '" data-variant-stock="' + (initialVariant?Number(initialVariant.stockQty):'') + '">Add to Cart</button>' : (hasPrice ? '<button type="button" disabled class="gt-add-cart block w-full text-center bg-zinc-700 text-zinc-400 font-bold py-3 rounded-xl text-xs sm:text-sm cursor-not-allowed">Out of Stock</button>' : '')) +
               '<a href="' + waLink(msg) + '" target="_blank" rel="noopener" class="block w-full text-center bg-[#18181c] hover:bg-white/10 border border-white/15 text-white font-semibold py-2.5 rounded-xl text-xs sm:text-sm transition">' +
                 (hasPrice ? "Ask on WhatsApp" : "Get Price on WhatsApp") +
               '</a>' +
@@ -1875,6 +1895,29 @@
 
         catalogGrid.innerHTML = filtered.map(buildProductCard).join("");
 
+        catalogGrid.querySelectorAll("[data-gallery-thumb]").forEach(function (thumb) {
+          thumb.addEventListener("click", function () {
+            var card = thumb.closest("article");
+            var main = card && card.querySelector("[data-gallery-main]");
+            if (main) { main.src = thumb.getAttribute("data-gallery-thumb"); main.classList.remove("hidden"); var fallback = main.nextElementSibling; if (fallback) fallback.classList.add("hidden"); }
+            thumb.parentElement.querySelectorAll("[data-gallery-thumb]").forEach(function (other) { other.classList.toggle("border-amber-400", other === thumb); other.classList.toggle("border-zinc-300", other !== thumb); });
+          });
+        });
+        catalogGrid.querySelectorAll("[data-colour-choice]").forEach(function(choice){
+          choice.addEventListener("click",function(){
+            var card=choice.closest("article"),productId=choice.getAttribute("data-variant-product"),variantId=choice.getAttribute("data-colour-choice");
+            var product=PRODUCTS.find(function(p){return p.firestoreId===productId;});
+            var variant=product&&Array.isArray(product.variants)?product.variants.find(function(v){return v.id===variantId;}):null;
+            if(!card||!variant)return;
+            card.querySelectorAll("[data-colour-choice]").forEach(function(btn){var selected=btn===choice;btn.classList.toggle("border-amber-400",selected);btn.classList.toggle("bg-amber-500/10",selected);btn.classList.toggle("border-white/15",!selected);btn.classList.toggle("bg-white/5",!selected);});
+            var selectedText=card.querySelector("[data-colour-selected]");if(selectedText)selectedText.textContent="Selected: "+variant.colour;
+            var main=card.querySelector("[data-gallery-main]");if(main){main.src=variant.img||product.img||main.src;main.classList.remove("hidden");var fallback=main.nextElementSibling;if(fallback)fallback.classList.add("hidden");}
+            var stock=Number(variant.stockQty||0),stockLabel=card.querySelector("[data-stock-label]");
+            if(stockLabel){stockLabel.textContent=stock>0?stock+" in stock":"Out of stock";stockLabel.classList.toggle("text-emerald-300",stock>0);stockLabel.classList.toggle("text-red-300",stock<1);}
+            var add=card.querySelector(".gt-add-cart");
+            if(add){add.dataset.variantId=variant.id;add.dataset.colour=variant.colour;add.dataset.variantStock=String(stock);add.dataset.image=variant.img||product.img||"";add.disabled=stock<1;add.textContent=stock>0?"Add to Cart":"Out of Stock";add.classList.toggle("bg-zinc-700",stock<1);add.classList.toggle("text-zinc-400",stock<1);add.classList.toggle("bg-amber-500",stock>0);}
+          });
+        });
         catalogGrid.querySelectorAll(".product-photo").forEach(function (imgEl) {
           function swapToSvg() {
             imgEl.classList.add("hidden");
@@ -1933,13 +1976,6 @@
         link.addEventListener("click", function () {
           var categoryButton = document.querySelector('[data-shop-category="' + link.dataset.menuCategory + '"]');
           if (categoryButton) categoryButton.click();
-          closeAllMenus();
-          var mobileCategoryMenu = document.getElementById("mobileCategoryMenu");
-          var mobileCategoryToggle = document.getElementById("mobileCategoryToggle");
-          if (mobileCategoryMenu) mobileCategoryMenu.classList.add("hidden");
-          if (mobileCategoryToggle) mobileCategoryToggle.setAttribute("aria-expanded", "false");
-          if (mobileDrawer) mobileDrawer.classList.add("hidden");
-          if (mobileMenuBtn) mobileMenuBtn.setAttribute("aria-expanded", "false");
           var catalog = document.getElementById("catalog");
           if (catalog) catalog.scrollIntoView({behavior:"smooth", block:"start"});
         });
@@ -1987,6 +2023,9 @@
           spec: catalogText(d.spec || "Storage / specifications not specified"),
           badge: catalogText(d.badge || (cond === "brand-new" ? "Brand New" : "Pre-Owned")),
           img: catalogText(img),
+          images: (Array.isArray(d.images) ? d.images : []).map(function (url) { return String(url || "").trim(); }).filter(function (url) { return /^(https?:\/\/|\/|\.\.?\/)/i.test(url); }).slice(0, 8),
+          detailSpecs: Array.isArray(d.detailSpecs) ? d.detailSpecs.map(catalogText) : [],
+          conditionNotes: catalogText(d.conditionNotes || ""),
           shape: ["single", "diag", "pill"].indexOf(d.shape) >= 0 ? d.shape : "single",
           c: Array.isArray(d.c) && d.c.length >= 2 && d.c.slice(0,2).every(function(x){return /^#[0-9a-f]{6}$/i.test(String(x));}) ? d.c.slice(0,2) : ["#d4d4d8", "#71717a"],
           desc: catalogText(d.desc || d.description || "Contact Geetech ZA for more details."),
@@ -1995,6 +2034,11 @@
           label: catalogText(d.label || "Price"),
           yoco: yoco,
           stockQty: stock,
+          variants: (Array.isArray(d.variants)?d.variants:[]).map(function(v,index){
+            var colour=String(v.colour||v.color||"").trim(),vimg=String(v.img||"").trim();
+            if(vimg&&!/^(https?:\/\/|\/|\.\.?\/)/i.test(vimg))vimg="";
+            return {id:String(v.id||("colour-"+index)),colour:colour,stockQty:Math.max(0,Number(v.stockQty)||0),img:vimg,active:v.active!==false};
+          }).filter(function(v){return v.colour&&v.active;}),
           firestoreId: doc.id
         };
       }
@@ -2111,6 +2155,8 @@
         link.addEventListener("click", function () {
           if (mobileDrawer) mobileDrawer.classList.add("hidden");
           if (mobileMenuBtn) mobileMenuBtn.setAttribute("aria-expanded", "false");
+          if (mobileCategoryMenu) mobileCategoryMenu.classList.add("hidden");
+          if (mobileCategoryToggle) mobileCategoryToggle.setAttribute("aria-expanded", "false");
         });
       });
 
@@ -2273,3 +2319,4 @@
   </script>
 </body>
 </html>
+
