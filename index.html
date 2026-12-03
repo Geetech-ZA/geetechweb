@@ -197,7 +197,7 @@
 
   <!-- 2. STICKY OBSIDIAN GLASS HEADER & 3-COLUMN MEGA-MENU -->
   <header class="sticky top-0 z-50 bg-[#09090b]/90 backdrop-blur-xl border-b border-white/10">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-[74px] flex items-center justify-between gap-4">
+    <div class="w-full max-w-[1800px] mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-[74px] flex items-center justify-between gap-4">
 
       <!-- Left: Burger + Brand Logo -->
       <div class="flex items-center gap-3">
@@ -272,7 +272,7 @@
 
     <!-- SHOP CATEGORIES DROPDOWN PANEL (DESKTOP) -->
     <div id="megaPanel" class="hidden border-t border-white/10 bg-[#111114]/98 backdrop-blur-2xl shadow-2xl">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+      <div class="w-full max-w-[1800px] mx-auto px-4 sm:px-6 lg:px-8 py-6">
         <p class="text-xs font-bold uppercase tracking-widest text-amber-400 mb-4">Choose what you want to shop</p>
         <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
           <a href="#catalog" data-menu-category="iphones" class="category-menu-link rounded-xl border border-amber-400/40 bg-amber-500/10 p-4 hover:bg-amber-500/20 transition"><span class="text-2xl">📱</span><span class="block text-sm font-bold text-white mt-2">iPhones</span><span class="block text-xs text-zinc-400 mt-1">Brand new &amp; pre-owned</span></a>
@@ -313,7 +313,7 @@
 
     <!-- 3. DEZEMBA LUXURY HERO SECTION (APPLE-STYLE MINIMALIST OBSIDIAN + CHAMPAGNE GOLD) -->
     <section class="relative overflow-hidden border-b border-white/10 py-14 sm:py-20 lg:py-24 bg-[radial-gradient(ellipse_at_top,_rgba(245,158,11,0.14),_transparent_58%)]">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+      <div class="w-full max-w-[1800px] mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
 
         <!-- Left Column: Editorial Dezemba Copy -->
         <div class="lg:col-span-7 space-y-6">
@@ -429,7 +429,7 @@
 
     <!-- 4. INTERACTIVE BUDGET GIFT FINDER (#gift-guide) -->
     <section id="gift-guide" class="py-16 sm:py-20 border-b border-white/10">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="w-full max-w-[1800px] mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
           <div class="max-w-2xl">
             <span class="font-promo uppercase tracking-widest inline-block bg-amber-500/15 border border-amber-500/35 text-amber-300 text-xs font-bold px-3.5 py-1 rounded-full mb-3">
@@ -639,18 +639,18 @@
 
     <!-- HOMEPAGE SPECIALS: populated live from Firestore -->
     <section id="homepageSpecials" class="hidden py-14 sm:py-18 bg-[#09090b] border-b border-amber-500/20">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="w-full max-w-[1800px] mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex flex-wrap items-end justify-between gap-4 mb-7">
           <div><span class="inline-block text-xs font-bold uppercase tracking-widest text-amber-300 bg-amber-500/10 border border-amber-500/25 px-3 py-1 rounded-full mb-3">Limited-time offers</span><h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white">🔥 Specials for today</h2><p class="text-zinc-400 text-sm mt-2">Hand-picked Geetech deals, available for a limited time.</p></div>
           <a href="#catalog" class="text-amber-300 text-sm font-bold hover:underline">Shop all iPhones ↓</a>
         </div>
-        <div id="homepageSpecialsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+        <div id="homepageSpecialsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"></div>
       </div>
     </section>
 
     <!-- 5. FULL INTERACTIVE IPHONE CATALOG (#catalog) -->
     <section id="catalog" class="py-16 sm:py-20 bg-[#0d0d10] border-b border-white/10">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="w-full max-w-[1800px] mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
           <div>
             <span class="inline-block text-xs font-bold uppercase tracking-widest text-amber-300 bg-amber-500/10 border border-amber-500/25 px-3 py-1 rounded-full mb-3">
@@ -699,13 +699,13 @@
           <button type="button" data-shop-category="all" class="shop-category-btn rounded-full px-4 py-2 text-xs font-semibold bg-white/10 text-white">All Products</button>
         </div>
         <!-- Dynamic Catalog Grid -->
-        <div id="catalogGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+        <div id="catalogGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5 gap-6"></div>
       </div>
     </section>
 
     <!-- 6. SANTA TECH HOLIDAY REPAIR & GIFT-WRAP CONCIERGE + REPAIRS (#repairs) -->
     <section id="repairs" class="py-16 sm:py-20 border-b border-white/10">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+      <div class="w-full max-w-[1800px] mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
 
         <!-- Sleek Santa Tech Concierge Card Linking Directly to santa-tech.html -->
         <div class="bg-[#111114] border border-amber-500/30 rounded-3xl p-6 sm:p-8 lg:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center shadow-2xl">
@@ -831,7 +831,7 @@
 
     <!-- 7. WHY GEETECH ZA (#why) -->
     <section id="why" class="py-16 sm:py-20 bg-[#0d0d10] border-b border-white/10">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="w-full max-w-[1800px] mx-auto px-4 sm:px-6 lg:px-8">
         <div class="max-w-2xl mb-10">
           <span class="inline-block text-xs font-bold uppercase tracking-widest text-amber-300 bg-amber-500/10 border border-amber-500/25 px-3 py-1 rounded-full mb-3">
             The Geetech ZA Standard
@@ -865,7 +865,7 @@
 
     <!-- 8. DELIVERY & OFFICIAL FNB BUSINESS ACCOUNT (#delivery) -->
     <section id="delivery" class="py-16 sm:py-20 border-b border-white/10">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="w-full max-w-[1800px] mx-auto px-4 sm:px-6 lg:px-8">
         <div class="max-w-2xl mb-10">
           <span class="inline-block text-xs font-bold uppercase tracking-widest text-amber-300 bg-amber-500/10 border border-amber-500/25 px-3 py-1 rounded-full mb-3">
             Delivery &amp; Payment
@@ -949,7 +949,7 @@
 
     <!-- 9. GEETECH DRIVE CALLOUT (#game) -->
     <section id="game" class="py-12 border-b border-white/10 bg-[#0d0d10]">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="w-full max-w-[1800px] mx-auto px-4 sm:px-6 lg:px-8">
         <div class="bg-[#111114] border border-white/10 border-l-4 border-l-amber-400 rounded-3xl p-6 sm:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
           <div>
             <span class="inline-block text-[11px] font-bold uppercase tracking-wider bg-amber-500/15 text-amber-300 px-2.5 py-1 rounded mb-2">Geetech ZA Interactive</span>
@@ -972,7 +972,7 @@
 
     <!-- 10. CONTACT, GOOGLE MAP & INTERACTIVE WHATSAPP ORDER/REPAIR FORM (#contact) -->
     <section id="contact" class="py-16 sm:py-20">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12">
+      <div class="w-full max-w-[1800px] mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12">
 
         <!-- Left: Store Info + Google Map -->
         <div class="lg:col-span-6 space-y-6">
@@ -1162,7 +1162,7 @@
 
   <!-- FOOTER -->
   <footer class="bg-[#09090b] border-t border-white/10 text-zinc-400 py-12 pb-28 sm:pb-12 text-center text-xs sm:text-sm">
-    <div class="max-w-7xl mx-auto px-4 space-y-4">
+    <div class="w-full max-w-[1800px] mx-auto px-4 space-y-4">
       <p><strong class="text-white">Geetech ZA</strong> • 2 Constance Avenue, Homelake, Randfontein, 1759 • © 2026 All Rights Reserved.</p>
       <div class="flex flex-wrap justify-center gap-3">
         <a href="santa-tech.html" class="px-4 py-1.5 rounded-full border border-amber-500/40 text-amber-300 hover:bg-amber-500/10 transition">Santa Tech AI</a>
@@ -1306,7 +1306,7 @@
     document.addEventListener('submit', function(e){
       if(e.target.id==='gtAuthForm'){e.preventDefault();var f=e.target, mode=e.submitter && e.submitter.dataset.authMode;var promise=mode==='signup'?auth.createUserWithEmailAndPassword(f.email.value.trim(),f.password.value):auth.signInWithEmailAndPassword(f.email.value.trim(),f.password.value);promise.then(function(){toast(mode==='signup'?'Account created.':'Welcome back.');}).catch(function(err){var el=document.getElementById('gtAuthError');if(el)el.textContent=err.message;});}
       if(e.target.id==='gtCheckoutForm'){e.preventDefault();var f=e.target, err=document.getElementById('gtCheckoutError'), submitBtn=document.getElementById('gtPlaceOrderBtn');if(!currentUser||!db){if(err)err.textContent='Please sign in again before placing your order.';return;}var chosenPayment=f.paymentMethod.value;var orderRef=db.collection('orders').doc();var orderNumber='GT-'+new Date().getFullYear()+'-'+orderRef.id.slice(0,6).toUpperCase();var order={orderNumber:orderNumber,userId:currentUser.uid,email:currentUser.email||'',customerName:f.name.value.trim(),phone:f.phone.value.trim(),fulfilment:f.fulfilment.value,address:f.address.value.trim(),notes:f.notes.value.trim(),items:cart.map(function(x){return {model:x.model,spec:x.spec,colour:x.colour||"",variantId:x.variantId||"",unitPrice:x.price,qty:x.qty,lineTotal:x.price*x.qty};}),total:cartTotal(),paymentMethod:chosenPayment,paymentStatus:'Awaiting verification',status:chosenPayment==='EFT'?'Awaiting EFT':'Awaiting payment',createdAt:firebase.firestore.FieldValue.serverTimestamp()};if(submitBtn){submitBtn.disabled=true;submitBtn.textContent='Creating your order…';}
-        orderRef.set(order).then(function(){if(chosenPayment==='EFT'){cart=[];saveCart();openPanel('Order Placed · EFT', '<div class="text-center py-5"><div class="text-4xl">✓</div><h3 class="text-white text-xl font-extrabold mt-3">Thank you for your order!</h3><p class="text-zinc-400 text-sm mt-2">Your order reference is</p><p class="text-amber-400 text-2xl font-extrabold mt-1">'+safe(orderNumber)+'</p><p class="text-zinc-300 text-sm mt-4">Transfer '+money(order.total)+' to Geetech Electronic Store, FNB account 63139188593, branch 250655. Use '+safe(orderNumber)+' as the payment reference. Your order is not paid until we verify the EFT.</p><a class="block mt-5 bg-[#16a34a] text-white font-bold py-3 rounded-xl" target="_blank" rel="noopener" href="https://wa.me/27764533222?text='+encodeURIComponent('Hi Geetech ZA, I placed order '+orderNumber+' for '+money(order.total)+'. I will send my EFT proof here.')+'">Send EFT proof / contact Geetech</a></div>');return;}return currentUser.getIdToken().then(function(idToken){return fetch('https://geetech-payment-api.given-ngomane24.workers.dev/create-payment',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({orderId:orderRef.id,idToken:idToken})});}).then(function(response){return response.json().then(function(data){if(!response.ok||!data.ok||!data.paylinkUrl)throw new Error(data.error||'Could not start iKhokha payment. Please contact Geetech or choose EFT.');return data;});}).then(function(data){cart=[];saveCart();openPanel('Redirecting to iKhokha', '<div class="text-center py-6"><div class="text-4xl">🔒</div><h3 class="text-white text-xl font-extrabold mt-3">Your order is ready</h3><p class="text-zinc-300 text-sm mt-2">Order '+safe(orderNumber)+' · '+money(order.total)+'</p><p class="text-zinc-400 text-xs mt-3">Taking you to iKhokha’s secure payment page…</p><a id="gtManualPayLink" class="inline-block mt-5 text-amber-300 underline" href="'+safe(data.paylinkUrl)+'">Continue to secure payment</a></div>');window.location.assign(data.paylinkUrl);}).catch(function(ex){if(err){err.textContent='Your order was saved, but the payment link could not be created: '+ex.message+' Your cart has been kept. Please contact Geetech before placing another order.';}if(submitBtn){submitBtn.disabled=false;submitBtn.textContent='Retry Payment Setup';}console.error('Geetech iKhokha checkout:',ex);});}).catch(function(ex){if(err)err.textContent='Could not place order: '+ex.message;if(submitBtn){submitBtn.disabled=false;submitBtn.textContent='Continue to Payment';}});
+        orderRef.set(order).then(function(){cart=[];saveCart();openPanel('Order Placed · EFT', '<div class="text-center py-5"><div class="text-4xl">✓</div><h3 class="text-white text-xl font-extrabold mt-3">Thank you for your order!</h3><p class="text-zinc-400 text-sm mt-2">Your order reference is</p><p class="text-amber-400 text-2xl font-extrabold mt-1">'+safe(orderNumber)+'</p><p class="text-zinc-300 text-sm mt-4">Transfer '+money(order.total)+' to Geetech Electronic Store, FNB account 63139188593, branch 250655. Use '+safe(orderNumber)+' as the payment reference. Your order is not paid until we verify the EFT.</p><a class="block mt-5 bg-[#16a34a] text-white font-bold py-3 rounded-xl" target="_blank" rel="noopener" href="https://wa.me/27764533222?text='+encodeURIComponent('Hi Geetech ZA, I placed order '+orderNumber+' for '+money(order.total)+'. I will send my EFT proof here.')+'">Send EFT proof / contact Geetech</a></div>');}).catch(function(ex){if(err)err.textContent='Could not place order: '+ex.message;if(submitBtn){submitBtn.disabled=false;submitBtn.textContent='Continue to Payment';}});
       }
     });
     if(firebaseReady){auth.onAuthStateChanged(function(user){currentUser=user;var label=document.getElementById('gtAccountLabel');if(label)label.textContent=user?'My Account':'Account';if(user&& !overlay.classList.contains('hidden') && panelTitle.textContent==='Welcome to Geetech ZA')showDashboard();});}
