@@ -164,7 +164,7 @@
       <div class="flex items-center gap-8 px-4">
         <a href="#gift-guide" class="inline-flex items-center gap-2 font-semibold text-white hover:text-amber-300 transition">
           <span class="font-promo uppercase tracking-wider bg-amber-500 text-zinc-950 text-[10px] px-2 py-0.5 rounded font-bold">Dezemba Gift Guide</span>
-          <span>iPhone XR R3,600 · iPhone 11 R4,800 · iPhone 13 R7,000</span>
+          <span class="js-gift-prices">iPhone XR R3,600 · iPhone 11 R4,800 · iPhone 13 R7,000</span>
         </a>
         <span class="text-amber-500/40">✦</span>
         <a href="santa-tech.html" class="text-amber-300 hover:underline font-semibold">Chat live with Santa Tech AI for instant Dezemba gift picks</a>
@@ -180,7 +180,7 @@
       <div class="flex items-center gap-8 px-4" aria-hidden="true">
         <a href="#gift-guide" tabindex="-1" class="inline-flex items-center gap-2 font-semibold text-white hover:text-amber-300 transition">
           <span class="font-promo uppercase tracking-wider bg-amber-500 text-zinc-950 text-[10px] px-2 py-0.5 rounded font-bold">Dezemba Gift Guide</span>
-          <span>iPhone XR R3,600 · iPhone 11 R4,800 · iPhone 13 R7,000</span>
+          <span class="js-gift-prices">iPhone XR R3,600 · iPhone 11 R4,800 · iPhone 13 R7,000</span>
         </a>
         <span class="text-amber-500/40">✦</span>
         <a href="santa-tech.html" tabindex="-1" class="text-amber-300 hover:underline font-semibold">Chat live with Santa Tech AI for instant Dezemba gift picks</a>
@@ -393,7 +393,7 @@
             </div>
 
             <!-- Clean Quick-Price List -->
-            <div class="space-y-2.5 mb-5">
+            <div id="heroQuickPrices" class="space-y-2.5 mb-5">
               <a href="#gift-guide" class="flex items-center justify-between bg-[#18181c] hover:bg-white/10 border border-white/10 px-4 py-3.5 rounded-2xl transition">
                 <div>
                   <strong class="block text-sm sm:text-base font-bold text-white">iPhone XR • 64GB</strong>
@@ -458,181 +458,9 @@
           </div>
         </div>
 
-        <!-- Gift Cards Grid -->
+        <!-- Gift Cards Grid: rendered live from Firestore products marked "featured" -->
         <div id="giftGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-
-          <!-- Gift 1: iPhone XR (Under R4,000) -->
-          <article data-budget-cat="under-4k" class="gift-card bg-[#111114] border border-white/10 hover:border-amber-400/50 rounded-3xl overflow-hidden flex flex-col justify-between transition">
-            <div>
-              <div class="relative bg-[radial-gradient(circle_at_50%_40%,_#ffffff_0%,_#e4e4e7_100%)] p-5 h-44 flex items-center justify-center border-b border-white/10">
-                <span class="absolute top-3.5 left-3.5 font-promo uppercase text-[10px] bg-zinc-950 text-amber-300 px-2.5 py-1 rounded-full font-bold">Under R4,000</span>
-                <img src="iphone%20xr.jpg" alt="iPhone XR 64GB" class="gift-photo h-36 w-auto object-contain mix-blend-multiply drop-shadow" />
-                <span class="gift-photo-fallback hidden font-display font-extrabold text-zinc-900 text-lg">iPhone XR</span>
-              </div>
-              <div class="p-6">
-                <h3 class="font-display font-extrabold text-xl text-white">iPhone XR</h3>
-                <div class="text-amber-400 font-semibold text-xs sm:text-sm mt-0.5 mb-3">64GB • Factory Unlocked</div>
-                <p class="text-zinc-400 text-sm leading-relaxed">
-                  Smooth Face ID performance, Liquid Retina display, and reliable all-day battery at a smart December price.
-                </p>
-
-                <details class="mt-4 group border border-white/10 rounded-xl bg-[#18181c]/70">
-                  <summary class="cursor-pointer px-3.5 py-2.5 text-xs font-semibold text-zinc-200 flex items-center justify-between">
-                    <span>Specs &amp; 30-Point Check</span>
-                    <span class="text-amber-400 group-open:rotate-180 transition-transform">▾</span>
-                  </summary>
-                  <ul class="px-3.5 pb-3 pt-1 space-y-1.5 text-xs text-zinc-400 border-t border-white/10">
-                    <li>✦ 30-point Geetech ZA lab verified</li>
-                    <li>✦ All SA &amp; international networks</li>
-                    <li>✦ Charging cable included</li>
-                  </ul>
-                </details>
-              </div>
-            </div>
-
-            <div class="px-6 pb-6 pt-4 border-t border-white/10">
-              <div class="text-[10px] uppercase tracking-wider text-zinc-400 font-bold">Dezemba Gift Price</div>
-              <div class="font-display font-extrabold text-3xl text-white mt-0.5">R3,600</div>
-              <div class="mt-4 space-y-2">
-                <a class="wa-order block w-full text-center bg-[#16a34a] hover:bg-[#15803d] text-white font-semibold py-2.5 rounded-xl text-xs sm:text-sm transition" data-model="iPhone XR 64GB" data-price="R3,600" href="#contact">
-                  Reserve via WhatsApp
-                </a>
-                <button type="button" class="eft-modal-btn block w-full text-center bg-[#18181c] hover:bg-white/10 border border-white/15 text-white font-semibold py-2.5 rounded-xl text-xs sm:text-sm transition" data-model="iPhone XR 64GB" data-price="R3,600">
-                  Pay via FNB EFT
-                </button>
-              </div>
-            </div>
-          </article>
-
-          <!-- Gift 2: iPhone 11 (Best Sellers R4.5k-R7.5k) -->
-          <article data-budget-cat="best-sellers" class="gift-card bg-[#111114] border border-white/10 hover:border-amber-400/50 rounded-3xl overflow-hidden flex flex-col justify-between transition">
-            <div>
-              <div class="relative bg-[radial-gradient(circle_at_50%_40%,_#ffffff_0%,_#e4e4e7_100%)] p-5 h-44 flex items-center justify-center border-b border-white/10">
-                <span class="absolute top-3.5 left-3.5 font-promo uppercase text-[10px] bg-zinc-950 text-amber-300 px-2.5 py-1 rounded-full font-bold">Best Seller</span>
-                <img src="iphone%2011.jpg" alt="iPhone 11 64GB" class="gift-photo h-36 w-auto object-contain mix-blend-multiply drop-shadow" />
-                <span class="gift-photo-fallback hidden font-display font-extrabold text-zinc-900 text-lg">iPhone 11</span>
-              </div>
-              <div class="p-6">
-                <h3 class="font-display font-extrabold text-xl text-white">iPhone 11</h3>
-                <div class="text-amber-400 font-semibold text-xs sm:text-sm mt-0.5 mb-3">64GB • Dual-Camera System</div>
-                <p class="text-zinc-400 text-sm leading-relaxed">
-                  Ultra-wide Night Mode photography, fast A13 Bionic chip, and dependable battery life for everyday power users.
-                </p>
-
-                <details class="mt-4 group border border-white/10 rounded-xl bg-[#18181c]/70">
-                  <summary class="cursor-pointer px-3.5 py-2.5 text-xs font-semibold text-zinc-200 flex items-center justify-between">
-                    <span>Specs &amp; 30-Point Check</span>
-                    <span class="text-amber-400 group-open:rotate-180 transition-transform">▾</span>
-                  </summary>
-                  <ul class="px-3.5 pb-3 pt-1 space-y-1.5 text-xs text-zinc-400 border-t border-white/10">
-                    <li>✦ 30-point Geetech ZA lab verified</li>
-                    <li>✦ True Tone &amp; Face ID certified</li>
-                    <li>✦ Charging cable included</li>
-                  </ul>
-                </details>
-              </div>
-            </div>
-
-            <div class="px-6 pb-6 pt-4 border-t border-white/10">
-              <div class="text-[10px] uppercase tracking-wider text-zinc-400 font-bold">Dezemba Gift Price</div>
-              <div class="font-display font-extrabold text-3xl text-white mt-0.5">R4,800</div>
-              <div class="mt-4 space-y-2">
-                <a class="wa-order block w-full text-center bg-[#16a34a] hover:bg-[#15803d] text-white font-semibold py-2.5 rounded-xl text-xs sm:text-sm transition" data-model="iPhone 11 64GB" data-price="R4,800" href="#contact">
-                  Reserve via WhatsApp
-                </a>
-                <button type="button" class="eft-modal-btn block w-full text-center bg-[#18181c] hover:bg-white/10 border border-white/15 text-white font-semibold py-2.5 rounded-xl text-xs sm:text-sm transition" data-model="iPhone 11 64GB" data-price="R4,800">
-                  Pay via FNB EFT
-                </button>
-              </div>
-            </div>
-          </article>
-
-          <!-- Gift 3: iPhone 13 (Best Sellers R4.5k-R7.5k - Featured Gold Border) -->
-          <article data-budget-cat="best-sellers" class="gift-card bg-[#111114] border-2 border-amber-400/80 rounded-3xl overflow-hidden flex flex-col justify-between shadow-2xl shadow-amber-950/20">
-            <div>
-              <div class="relative bg-[radial-gradient(circle_at_50%_40%,_#ffffff_0%,_#e4e4e7_100%)] p-5 h-44 flex items-center justify-center border-b border-white/10">
-                <span class="absolute top-3.5 left-3.5 font-promo uppercase text-[10px] bg-amber-500 text-zinc-950 px-2.5 py-1 rounded-full font-bold">Most Gifted</span>
-                <img src="iphone%2013.jpg" alt="iPhone 13 128GB" class="gift-photo h-36 w-auto object-contain mix-blend-multiply drop-shadow" />
-                <span class="gift-photo-fallback hidden font-display font-extrabold text-zinc-900 text-lg">iPhone 13</span>
-              </div>
-              <div class="p-6">
-                <h3 class="font-display font-extrabold text-xl text-white">iPhone 13</h3>
-                <div class="text-amber-400 font-semibold text-xs sm:text-sm mt-0.5 mb-3">128GB • Super Retina XDR</div>
-                <p class="text-zinc-400 text-sm leading-relaxed">
-                  Cinematic camera mode, A15 Bionic speed, and double the storage with 128GB standard.
-                </p>
-
-                <details class="mt-4 group border border-white/10 rounded-xl bg-[#18181c]/70">
-                  <summary class="cursor-pointer px-3.5 py-2.5 text-xs font-semibold text-zinc-200 flex items-center justify-between">
-                    <span>Specs &amp; 30-Point Check</span>
-                    <span class="text-amber-400 group-open:rotate-180 transition-transform">▾</span>
-                  </summary>
-                  <ul class="px-3.5 pb-3 pt-1 space-y-1.5 text-xs text-zinc-400 border-t border-white/10">
-                    <li>✦ 30-point Geetech ZA lab verified</li>
-                    <li>✦ 128GB high-speed storage</li>
-                    <li>✦ Charging cable included</li>
-                  </ul>
-                </details>
-              </div>
-            </div>
-
-            <div class="px-6 pb-6 pt-4 border-t border-white/10">
-              <div class="text-[10px] uppercase tracking-wider text-zinc-400 font-bold">Dezemba Gift Price</div>
-              <div class="font-display font-extrabold text-3xl text-white mt-0.5">R7,000</div>
-              <div class="mt-4 space-y-2">
-                <a class="wa-order block w-full text-center bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 text-zinc-950 font-bold py-2.5 rounded-xl text-xs sm:text-sm transition" data-model="iPhone 13 128GB" data-price="R7,000" href="#contact">
-                  Reserve via WhatsApp
-                </a>
-                <button type="button" class="eft-modal-btn block w-full text-center bg-[#18181c] hover:bg-white/10 border border-white/15 text-white font-semibold py-2.5 rounded-xl text-xs sm:text-sm transition" data-model="iPhone 13 128GB" data-price="R7,000">
-                  Pay via FNB EFT
-                </button>
-              </div>
-            </div>
-          </article>
-
-          <!-- Gift 4: Sealed Flagship Bundle (Flagship Sealed + Free AirPods) -->
-          <article data-budget-cat="sealed-airpods" class="gift-card bg-[#111114] border border-amber-500/40 hover:border-amber-400 rounded-3xl overflow-hidden flex flex-col justify-between transition">
-            <div>
-              <div class="relative bg-[radial-gradient(circle_at_50%_40%,_#ffffff_0%,_#e4e4e7_100%)] p-5 h-44 flex items-center justify-center border-b border-white/10">
-                <span class="absolute top-3.5 left-3.5 font-promo uppercase text-[10px] bg-zinc-950 text-amber-300 px-2.5 py-1 rounded-full font-bold">+ Free AirPods</span>
-                <img src="iPhone%2017.jpg" alt="Brand New Sealed iPhone 17" class="gift-photo h-36 w-auto object-contain mix-blend-multiply drop-shadow" />
-                <span class="gift-photo-fallback hidden font-display font-extrabold text-zinc-900 text-lg">iPhone 17 Sealed</span>
-              </div>
-              <div class="p-6">
-                <h3 class="font-display font-extrabold text-xl text-white">Sealed iPhone 15–17</h3>
-                <div class="text-amber-400 font-semibold text-xs sm:text-sm mt-0.5 mb-3">Factory Sealed • AirPods Bundle</div>
-                <p class="text-zinc-400 text-sm leading-relaxed">
-                  Unbox a brand-new factory-sealed iPhone 15, 16, Air, or 17 Pro Max and receive complimentary AirPods on us.
-                </p>
-
-                <details class="mt-4 group border border-white/10 rounded-xl bg-[#18181c]/70">
-                  <summary class="cursor-pointer px-3.5 py-2.5 text-xs font-semibold text-zinc-200 flex items-center justify-between">
-                    <span>Bundle &amp; Delivery Info</span>
-                    <span class="text-amber-400 group-open:rotate-180 transition-transform">▾</span>
-                  </summary>
-                  <ul class="px-3.5 pb-3 pt-1 space-y-1.5 text-xs text-zinc-400 border-t border-white/10">
-                    <li>✦ Brand-new factory sealed Apple box</li>
-                    <li>✦ Complimentary AirPods included</li>
-                    <li>✦ Randfontein pickup or SA courier</li>
-                  </ul>
-                </details>
-              </div>
-            </div>
-
-            <div class="px-6 pb-6 pt-4 border-t border-white/10">
-              <div class="text-[10px] uppercase tracking-wider text-zinc-400 font-bold">Dezemba Bundle</div>
-              <div class="font-display font-extrabold text-2xl text-amber-400 mt-0.5">Free AirPods</div>
-              <div class="mt-4 space-y-2">
-                <a href="#catalog" data-filter-cond="brand-new" class="mega-filter-link block w-full text-center bg-white hover:bg-zinc-200 text-zinc-950 font-bold py-2.5 rounded-xl text-xs sm:text-sm transition">
-                  View 9 Sealed Models
-                </a>
-                <a href="https://wa.me/27764533222?text=Hi%20Geetech%20ZA!%20Which%20brand-new%20sealed%20iPhones%20with%20Free%20AirPods%20do%20you%20have%20available%20today%3F" target="_blank" rel="noopener" class="block w-full text-center bg-[#18181c] hover:bg-white/10 border border-white/15 text-white font-semibold py-2.5 rounded-xl text-xs sm:text-sm transition">
-                  Ask Pricing on WhatsApp
-                </a>
-              </div>
-            </div>
-          </article>
-
+          <p class="col-span-full text-zinc-500 text-sm">Loading gift picks…</p>
         </div>
       </div>
     </section>
@@ -1370,11 +1198,17 @@
 
       // 2. Interactive Budget Gift Finder Tabs
       var budgetTabs = document.querySelectorAll(".budget-tab");
-      var giftCards = document.querySelectorAll(".gift-card");
+      var currentBudget = "all";
+      function applyBudgetFilter() {
+        document.querySelectorAll(".gift-card").forEach(function (card) {
+          card.classList.toggle("hidden", !(currentBudget === "all" || card.dataset.budgetCat === currentBudget));
+        });
+      }
 
       budgetTabs.forEach(function (tab) {
         tab.addEventListener("click", function () {
           var selectedBudget = tab.dataset.budget;
+          currentBudget = selectedBudget;
           budgetTabs.forEach(function (t) {
             var active = t === tab;
             t.setAttribute("aria-selected", active ? "true" : "false");
@@ -1387,17 +1221,12 @@
             }
           });
 
-          giftCards.forEach(function (card) {
-            if (selectedBudget === "all" || card.dataset.budgetCat === selectedBudget) {
-              card.classList.remove("hidden");
-            } else {
-              card.classList.add("hidden");
-            }
-          });
+          applyBudgetFilter();
         });
       });
 
-      // 3. Complete 27-Model iPhone Inventory with Exact Repo Filenames
+      // 3. Offline FALLBACK catalogue. The live shop is driven by the Firestore "products" collection;
+      // this list is only used if Firestore is unreachable or the collection is empty. Delete it once you are happy.
       var SEALED_POINTS = ["Factory sealed box", "Complimentary AirPods included", "Collect in Randfontein or courier"];
       var PREOWNED_POINTS = ["Full 30-point Geetech ZA lab check", "Face ID verified", "Charging cable included"];
       var WA_NUMBER = "27764533222";
@@ -1406,11 +1235,11 @@
         return "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(text);
       }
 
-      var PRODUCTS = [
+      var STATIC_FALLBACK = [
         // Pre-Owned Models (18)
         {
           cond: "pre-owned",
-          featured: false,
+          featured: true,
           model: "iPhone XR",
           spec: "64GB • Factory Unlocked",
           badge: "Under R4k",
@@ -1425,6 +1254,7 @@
         },
         {
           cond: "pre-owned",
+          featured: true,
           model: "iPhone 11",
           spec: "64GB • Dual-Camera System",
           badge: "Best Seller",
@@ -1720,6 +1550,8 @@
           points: SEALED_POINTS
         }
       ];
+      var PRODUCTS = [];          // filled from Firestore (or STATIC_FALLBACK)
+      var catalogReady = false;   // false until the first live (or fallback) data arrives
 
       // 4. Vector iPhone Illustration Generator
       function lens(x, y, r) {
@@ -1863,6 +1695,7 @@
 
       function renderCatalog() {
         if (!catalogGrid) return;
+        if (!catalogReady) { catalogGrid.innerHTML = '<p class="col-span-full text-zinc-500 text-sm py-10 text-center">Loading products…</p>'; return; }
         var q = currentSearch.trim().toLowerCase();
         var filtered = PRODUCTS.filter(function (p) {
           var matchesCategory = currentShopCategory === "all" || (p.category || "iphones") === currentShopCategory;
@@ -1990,16 +1823,12 @@
 
       renderCatalog();
 
-      // 5A. Live Firestore inventory. Keep the original catalogue as a fallback,
-      // and merge admin-managed products over it so existing listings remain visible.
-      var staticProducts = PRODUCTS.slice();
+      // 5A. Live Firestore inventory (single source of truth).
+      // STATIC_FALLBACK is only used if Firestore is empty or unreachable.
       function catalogText(value) {
         return String(value == null ? "" : value).replace(/[&<>\"']/g, function (ch) {
           return {"&":"&amp;", "<":"&lt;", ">":"&gt;", "\"":"&quot;", "'":"&#39;"}[ch];
         });
-      }
-      function productKey(p) {
-        return [p.category || "iphones", p.cond || "pre-owned", p.model || "", p.spec || ""].join("|").toLowerCase();
       }
       function mapFirestoreProduct(doc) {
         var d = doc.data() || {};
@@ -2068,19 +1897,146 @@
       }
       function refreshProductDisplays() {
         PRODUCTS = decorateWithSpecials(PRODUCTS.map(function(p){if(p.specialPrice){var clean=Object.assign({},p);delete clean.specialPrice;delete clean.specialLabel;delete clean.normalPrice;return clean;}return p;}));
-        renderCatalog();renderHomepageSpecials();
+        renderCatalog();renderHomepageSpecials();renderGiftGuide();
+      }
+
+      // ---- Gift guide, hero prices & marquee: all generated from live products ----
+      function priceNum(p) {
+        var v = Number(p.specialPrice) > 0 ? Number(p.specialPrice) : Number(String(p.price || "").replace(/[^0-9.]/g, ""));
+        return isFinite(v) ? v : 0;
+      }
+      function priceText(p) {
+        return Number(p.specialPrice) > 0 ? "R" + Number(p.specialPrice).toLocaleString("en-ZA") : (p.price || "");
+      }
+      function inStock(p) {
+        if (Array.isArray(p.variants) && p.variants.length) return p.variants.some(function (v) { return Number(v.stockQty) > 0; });
+        return p.stockQty == null || Number(p.stockQty) > 0;
+      }
+      function giftBudget(p) {
+        if (p.cond === "brand-new") return "sealed-airpods";
+        var n = priceNum(p);
+        return n && n < 4000 ? "under-4k" : "best-sellers";
+      }
+      function giftProducts() {
+        return PRODUCTS.filter(function (p) {
+          return (p.category || "iphones") === "iphones" && p.featured && priceNum(p) > 0 && inStock(p);
+        }).sort(function (a, b) { return priceNum(a) - priceNum(b); }).slice(0, 8);
+      }
+      function buildGiftCard(p) {
+        var storage = String(p.spec || "").split(" • ")[0];
+        var fullName = p.model + (storage ? " " + storage : "");
+        var most = /most gifted/i.test(p.badge || "");
+        var img = (Array.isArray(p.variants) && p.variants[0] && p.variants[0].img) || p.img || (p.images && p.images[0]) || "";
+        var pts = (p.points || []).slice(0, 4).map(function (x) { return "<li>✦ " + x + "</li>"; }).join("");
+        var shell = most ? "border-2 border-amber-400/80 shadow-2xl shadow-amber-950/20" : "border border-white/10 hover:border-amber-400/50 transition";
+        var waCls = most ? "bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 text-zinc-950 font-bold" : "bg-[#16a34a] hover:bg-[#15803d] text-white font-semibold";
+        return '<article data-budget-cat="' + giftBudget(p) + '" class="gift-card bg-[#111114] ' + shell + ' rounded-3xl overflow-hidden flex flex-col justify-between">' +
+          '<div><div class="relative bg-[radial-gradient(circle_at_50%_40%,_#ffffff_0%,_#e4e4e7_100%)] p-5 h-44 flex items-center justify-center border-b border-white/10">' +
+            '<span class="absolute top-3.5 left-3.5 font-promo uppercase text-[10px] ' + (most ? "bg-amber-500 text-zinc-950" : "bg-zinc-950 text-amber-300") + ' px-2.5 py-1 rounded-full font-bold">' + (p.badge || "Gift Pick") + '</span>' +
+            (img ? '<img src="' + img + '" alt="' + p.model + '" class="gift-photo h-36 w-auto object-contain mix-blend-multiply drop-shadow" onerror="this.classList.add(\'hidden\');this.nextElementSibling.classList.remove(\'hidden\')" />' : '') +
+            '<span class="gift-photo-fallback ' + (img ? "hidden " : "") + 'font-display font-extrabold text-zinc-900 text-lg">' + p.model + '</span></div>' +
+          '<div class="p-6"><h3 class="font-display font-extrabold text-xl text-white">' + p.model + '</h3>' +
+            '<div class="text-amber-400 font-semibold text-xs sm:text-sm mt-0.5 mb-3">' + p.spec + '</div>' +
+            '<p class="text-zinc-400 text-sm leading-relaxed">' + p.desc + '</p>' +
+            (pts ? '<details class="mt-4 group border border-white/10 rounded-xl bg-[#18181c]/70"><summary class="cursor-pointer px-3.5 py-2.5 text-xs font-semibold text-zinc-200 flex items-center justify-between"><span>Specs &amp; 30-Point Check</span><span class="text-amber-400 group-open:rotate-180 transition-transform">▾</span></summary><ul class="px-3.5 pb-3 pt-1 space-y-1.5 text-xs text-zinc-400 border-t border-white/10">' + pts + '</ul></details>' : '') +
+          '</div></div>' +
+          '<div class="px-6 pb-6 pt-4 border-t border-white/10"><div class="text-[10px] uppercase tracking-wider text-zinc-400 font-bold">' + (p.label || "Price") + '</div>' +
+            '<div class="font-display font-extrabold text-3xl text-white mt-0.5">' + priceText(p) + '</div>' +
+            '<div class="mt-4 space-y-2">' +
+              '<a class="wa-order block w-full text-center ' + waCls + ' py-2.5 rounded-xl text-xs sm:text-sm transition" data-model="' + fullName + '" data-price="' + priceText(p) + '" href="#contact">Reserve via WhatsApp</a>' +
+              '<button type="button" class="eft-modal-btn block w-full text-center bg-[#18181c] hover:bg-white/10 border border-white/15 text-white font-semibold py-2.5 rounded-xl text-xs sm:text-sm transition" data-model="' + fullName + '" data-price="' + priceText(p) + '">Pay via FNB EFT</button>' +
+            '</div></div></article>';
+      }
+      function buildSealedBundleCard(sealed) {
+        var img = (sealed[0] && sealed[0].img) || "iPhone%2017.jpg";
+        return '<article data-budget-cat="sealed-airpods" class="gift-card bg-[#111114] border border-amber-500/40 hover:border-amber-400 rounded-3xl overflow-hidden flex flex-col justify-between transition">' +
+          '<div><div class="relative bg-[radial-gradient(circle_at_50%_40%,_#ffffff_0%,_#e4e4e7_100%)] p-5 h-44 flex items-center justify-center border-b border-white/10">' +
+            '<span class="absolute top-3.5 left-3.5 font-promo uppercase text-[10px] bg-zinc-950 text-amber-300 px-2.5 py-1 rounded-full font-bold">+ Free AirPods</span>' +
+            '<img src="' + img + '" alt="Brand New Sealed iPhone" class="gift-photo h-36 w-auto object-contain mix-blend-multiply drop-shadow" onerror="this.classList.add(\'hidden\');this.nextElementSibling.classList.remove(\'hidden\')" />' +
+            '<span class="gift-photo-fallback hidden font-display font-extrabold text-zinc-900 text-lg">Sealed iPhone</span></div>' +
+          '<div class="p-6"><h3 class="font-display font-extrabold text-xl text-white">Brand New Sealed iPhones</h3>' +
+            '<div class="text-amber-400 font-semibold text-xs sm:text-sm mt-0.5 mb-3">Factory Sealed • AirPods Bundle</div>' +
+            '<p class="text-zinc-400 text-sm leading-relaxed">Unbox a brand-new factory-sealed iPhone and receive complimentary AirPods on us.</p>' +
+            '<details class="mt-4 group border border-white/10 rounded-xl bg-[#18181c]/70"><summary class="cursor-pointer px-3.5 py-2.5 text-xs font-semibold text-zinc-200 flex items-center justify-between"><span>Bundle &amp; Delivery Info</span><span class="text-amber-400 group-open:rotate-180 transition-transform">▾</span></summary><ul class="px-3.5 pb-3 pt-1 space-y-1.5 text-xs text-zinc-400 border-t border-white/10"><li>✦ Brand-new factory sealed Apple box</li><li>✦ Complimentary AirPods included</li><li>✦ Randfontein pickup or SA courier</li></ul></details></div></div>' +
+          '<div class="px-6 pb-6 pt-4 border-t border-white/10"><div class="text-[10px] uppercase tracking-wider text-zinc-400 font-bold">Dezemba Bundle</div>' +
+            '<div class="font-display font-extrabold text-2xl text-amber-400 mt-0.5">Free AirPods</div>' +
+            '<div class="mt-4 space-y-2">' +
+              '<a href="#catalog" class="gift-sealed-link block w-full text-center bg-white hover:bg-zinc-200 text-zinc-950 font-bold py-2.5 rounded-xl text-xs sm:text-sm transition">View ' + sealed.length + ' Sealed Models</a>' +
+              '<a href="' + waLink("Hi Geetech ZA! Which brand-new sealed iPhones with Free AirPods do you have available today?") + '" target="_blank" rel="noopener" class="block w-full text-center bg-[#18181c] hover:bg-white/10 border border-white/15 text-white font-semibold py-2.5 rounded-xl text-xs sm:text-sm transition">Ask Pricing on WhatsApp</a>' +
+            '</div></div></article>';
+      }
+      function renderGiftGuide() {
+        var grid = document.getElementById("giftGrid");
+        if (!grid || !catalogReady) return;
+        var gifts = giftProducts();
+        var sealed = PRODUCTS.filter(function (p) { return (p.category || "iphones") === "iphones" && p.cond === "brand-new"; });
+        grid.innerHTML = gifts.map(buildGiftCard).join("") + (sealed.length ? buildSealedBundleCard(sealed) : "");
+        if (!grid.children.length) grid.innerHTML = '<p class="col-span-full text-zinc-500 text-sm">Gift picks are being updated — check back shortly or <a href="#contact" class="text-amber-300 underline">ask us on WhatsApp</a>.</p>';
+        grid.querySelectorAll(".wa-order").forEach(function (btn) {
+          btn.setAttribute("href", waLink("Hi Geetech ZA! I'd like to reserve the Dezemba Gift " + btn.dataset.model + " (" + btn.dataset.price + "). Is stock still available for collection or courier?"));
+          btn.setAttribute("target", "_blank");
+          btn.setAttribute("rel", "noopener");
+        });
+        grid.querySelectorAll(".eft-modal-btn").forEach(function (btn) {
+          btn.addEventListener("click", function () { openEftModal(btn.dataset.model, btn.dataset.price); });
+        });
+        grid.querySelectorAll(".gift-sealed-link").forEach(function (a) {
+          a.addEventListener("click", function () {
+            setCatalogCondition("brand-new");
+            if (catalogSearch) catalogSearch.value = "";
+            currentSearch = "";
+            renderCatalog();
+          });
+        });
+        applyBudgetFilter();
+        // Hero quick-price list (first 3 gifts) and top marquee prices
+        var hero = document.getElementById("heroQuickPrices");
+        var top3 = gifts.filter(function (p) { return p.cond !== "brand-new"; }).slice(0, 3);
+        if (hero && top3.length) {
+          hero.innerHTML = top3.map(function (p, i) {
+            var storage = String(p.spec || "").split(" • ")[0];
+            return '<a href="#gift-guide" class="flex items-center justify-between bg-[#18181c] hover:bg-white/10 border ' + (i === top3.length - 1 && top3.length > 1 ? "border-amber-500/40" : "border-white/10") + ' px-4 py-3.5 rounded-2xl transition"><div><strong class="block text-sm sm:text-base font-bold text-white">' + p.model + (storage ? " • " + storage : "") + '</strong><span class="text-xs text-zinc-400">' + (p.badge || "") + '</span></div><b class="font-display text-lg sm:text-xl font-extrabold text-amber-400">' + priceText(p) + '</b></a>';
+          }).join("");
+        }
+        if (top3.length) {
+          var line = top3.map(function (p) { return p.model + " " + priceText(p); }).join(" · ");
+          document.querySelectorAll(".js-gift-prices").forEach(function (el) { el.textContent = line; });
+        }
+      }
+      function useFallbackCatalog() {
+        PRODUCTS = STATIC_FALLBACK.slice();
+        catalogReady = true;
+        refreshProductDisplays();
       }
       if (window.geetechFirebaseReady && window.geetechDb) {
         window.geetechDb.collection("products").onSnapshot(function (snapshot) {
           var liveProducts = [];
           snapshot.forEach(function (doc) { var product = mapFirestoreProduct(doc); if (product) liveProducts.push(product); });
-          var merged = staticProducts.slice();
-          liveProducts.forEach(function (live) { var key = productKey(live); var existingIndex = merged.findIndex(function (item) { return productKey(item) === key; }); if (existingIndex >= 0) merged[existingIndex] = live; else merged.push(live); });
-          PRODUCTS = merged;refreshProductDisplays();
-        }, function (error) { console.error("Geetech live inventory could not be loaded:", error); });
+          // Firestore is the single source of truth: no merging with hard-coded items, so edits can never duplicate.
+          if (liveProducts.length) { PRODUCTS = liveProducts; catalogReady = true; refreshProductDisplays(); }
+          else useFallbackCatalog();
+        }, function (error) { console.error("Geetech live inventory could not be loaded:", error); if (!catalogReady) useFallbackCatalog(); });
+        window.setTimeout(function () { if (!catalogReady) useFallbackCatalog(); }, 6000);
         window.geetechDb.collection("homepageSpecials").onSnapshot(function(snapshot){liveSpecials=snapshot.docs.map(function(doc){return Object.assign({id:doc.id},doc.data());});refreshProductDisplays();},function(error){console.error("Geetech homepage specials could not be loaded:",error);});
         window.setInterval(function(){refreshProductDisplays();},60000);
+      } else {
+        useFallbackCatalog();
       }
+
+      // One-time helper: copies the fallback products into Firestore (skips any that already exist).
+      // Run  geetechSeedProducts()  in the browser console while signed in with write access.
+      window.geetechSeedProducts = function () {
+        var fdb = window.geetechDb;
+        if (!fdb) { console.error("Firebase is not ready."); return Promise.resolve([]); }
+        return Promise.all(STATIC_FALLBACK.map(function (p) {
+          var id = [p.cond, p.model, p.spec].join(" ").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+          var ref = fdb.collection("products").doc(id);
+          return ref.get().then(function (snap) {
+            if (snap.exists) return "skipped (exists): " + id;
+            return ref.set(Object.assign({ category: "iphones", active: true }, p)).then(function () { return "added: " + id; });
+          }).catch(function (e) { return "FAILED " + id + ": " + e.message; });
+        })).then(function (r) { console.log(r.join("\n")); return r; });
+      };
 
       // 6. Mega-Menu, Geetech Drive Dropdown & Mobile Drawer Controls
       var megaTrigger = document.getElementById("megaTrigger");
