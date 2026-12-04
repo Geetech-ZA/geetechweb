@@ -153,6 +153,19 @@
         scroll-behavior: auto;
       }
     }
+    /* Admin-controlled sale banner */
+.gt-sale{position:relative;overflow:hidden;text-align:center;color:var(--gt-fg);background:var(--gt-bg);border-bottom:1px solid rgba(255,255,255,.12)}
+.gt-sale::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(-45deg,rgba(255,255,255,.06) 0 14px,transparent 14px 28px);pointer-events:none}
+.gt-sale-in{position:relative;max-width:1100px;margin:0 auto;padding:clamp(28px,6vw,64px) 20px;display:flex;flex-direction:column;align-items:center;gap:clamp(10px,2vw,18px)}
+.gt-sale-h{margin:0;font-weight:900;text-transform:uppercase;letter-spacing:-.025em;line-height:.98;font-size:clamp(2.4rem,9vw,6rem);text-wrap:balance}
+.gt-sale-s{margin:0;font-weight:600;font-size:clamp(1.05rem,2.6vw,1.6rem);line-height:1.3;max-width:34ch;text-wrap:balance;opacity:.95}
+.gt-sale-cd{font-variant-numeric:tabular-nums;font-weight:800;font-size:clamp(1.1rem,3vw,1.7rem);letter-spacing:.02em;background:rgba(0,0,0,.28);padding:8px 18px;border-radius:12px}
+.gt-sale-btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 32px;border-radius:99px;font-weight:800;font-size:1.05rem;background:var(--gt-btn);color:var(--gt-btn-fg);text-decoration:none;box-shadow:0 6px 20px rgba(0,0,0,.3);transition:transform .15s}
+.gt-sale-btn:hover{transform:translateY(-2px)}
+.gt-sale-btn:focus-visible{outline:3px solid var(--gt-fg);outline-offset:3px}
+.gt-sale-red{--gt-bg:linear-gradient(135deg,#d11a1a,#7a0c0c);--gt-fg:#fff;--gt-btn:#fff;--gt-btn-fg:#7a0c0c}
+.gt-sale-gold{--gt-bg:linear-gradient(135deg,#fcd34d,#f59e0b);--gt-fg:#1a1204;--gt-btn:#1a1204;--gt-btn-fg:#fcd34d}
+.gt-sale-green{--gt-bg:linear-gradient(135deg,#059669,#064e3b);--gt-fg:#fff;--gt-btn:#fff;--gt-btn-fg:#064e3b}
   </style>
 </head>
 <body class="bg-[#09090b] text-zinc-50 antialiased selection:bg-amber-500 selection:text-zinc-950">
@@ -308,6 +321,9 @@
       <a href="#contact" class="mobile-nav-link block px-3.5 py-2.5 rounded-xl text-zinc-200 hover:bg-white/5 font-medium text-sm">Contact &amp; Randfontein Map</a>
     </div>
   </header>
+
+  <!-- ADMIN-CONTROLLED SALE BANNER (Admin > Storefront) -->
+  <div id="gtSaleSlot"></div>
 
   <main id="top">
 
@@ -2273,6 +2289,106 @@
       }
     });
   </script>
+<script>
+/* Geetech ZA: admin-controlled sale banner and scrolling messages (siteSettings in Firestore) */
+(function () {
+  'use strict';
+function gtEsc(v){return String(v==null?"":v).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function gtLinkOk(l){l=String(l||"").trim();return /^(https?:\/\/|#|\/|[\w\-]+\.html(#.*)?$)/i.test(l)?l:"";}
+function gtCountdown(endMs){var s=Math.floor((endMs-Date.now())/1000);if(!(s>0))return "";var d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60),x=s%60;return (d?d+"d ":"")+("0"+h).slice(-2)+"h "+("0"+m).slice(-2)+"m "+("0"+x).slice(-2)+"s";}
+function gtSaleHTML(c,cd){
+ var theme=["gold","red","green"].indexOf(c.theme)>=0?c.theme:"red",link=gtLinkOk(c.ctaLink);
+ var btn=(c.ctaText&&link)?'<a class="gt-sale-btn" href="'+gtEsc(link)+'"'+(/^https?:/i.test(link)?' target="_blank" rel="noopener"':'')+'>'+gtEsc(c.ctaText)+'</a>':"";
+ return '<section class="gt-sale gt-sale-'+theme+'" aria-label="Sale"><div class="gt-sale-in"><h2 class="gt-sale-h font-display">'+gtEsc(c.headline||"Your headline")+'</h2>'+(c.subheadline?'<p class="gt-sale-s">'+gtEsc(c.subheadline)+'</p>':"")+(cd?'<div class="gt-sale-cd" data-gt-cd>'+gtEsc(cd)+'</div>':"")+btn+'</div></section>';
+}
+  var db = window.geetechDb;
+  var slot = document.getElementById('gtSaleSlot');
+  var track = document.querySelector('.marquee-wrap .marquee-track');
+  if (!window.geetechFirebaseReady || !db) return;
+
+  var sale = null, tick = null, cdTimer = null, lastLive = null, giftLine = '', replaced = false;
+  var origTrack = track ? track.innerHTML : '';
+  if (track) track.style.visibility = 'hidden';
+  function reveal() { if (track) track.style.visibility = ''; }
+  setTimeout(reveal, 2000);
+
+  function ms(v) { return v && v.toDate ? v.toDate().getTime() : null; }
+  function saleLive(c) {
+    if (!c || c.enabled !== true || !c.headline) return false;
+    var now = Date.now(), s = ms(c.startAt), e = ms(c.endAt);
+    return (s === null || now >= s) && (e === null || now <= e);
+  }
+  function renderSale() {
+    if (cdTimer) { clearInterval(cdTimer); cdTimer = null; }
+    if (!slot) return;
+    lastLive = saleLive(sale);
+    if (!lastLive) { slot.innerHTML = ''; return; }
+    var end = ms(sale.endAt), showCd = sale.showCountdown === true && end;
+    slot.innerHTML = gtSaleHTML(sale, showCd ? gtCountdown(end) : '');
+    if (showCd) {
+      cdTimer = setInterval(function () {
+        var t = gtCountdown(end);
+        if (!t) { renderSale(); return; }
+        var el = slot.querySelector('[data-gt-cd]'); if (el) el.textContent = t;
+      }, 1000);
+    }
+  }
+  setInterval(function () { if (saleLive(sale) !== lastLive) renderSale(); }, 15000);
+
+  var SEP = '<span class="text-amber-500/40">✦</span>';
+  function itemHTML(it, hidden) {
+    var link = gtLinkOk(it.link), txt = gtEsc(it.text);
+    if (!link) return '<span class="text-zinc-300 font-medium">' + txt + '</span>';
+    return '<a href="' + gtEsc(link) + '"' + (hidden ? ' tabindex="-1"' : '') + (/^https?:/i.test(link) ? ' target="_blank" rel="noopener"' : '') + ' class="text-amber-300 hover:underline font-semibold">' + txt + '</a>';
+  }
+  function halfHTML(items, reps, hidden) {
+    var parts = [];
+    if (tick.showGiftPrices !== false && giftLine) {
+      parts.push('<a href="#gift-guide"' + (hidden ? ' tabindex="-1"' : '') + ' class="inline-flex items-center gap-2 font-semibold text-white hover:text-amber-300 transition"><span class="font-promo uppercase tracking-wider bg-amber-500 text-zinc-950 text-[10px] px-2 py-0.5 rounded font-bold">Gift Guide</span><span class="js-gift-prices">' + gtEsc(giftLine) + '</span></a>');
+    }
+    items.forEach(function (it) { parts.push(itemHTML(it, hidden)); });
+    var one = parts.join(SEP) + SEP;
+    return '<div class="flex items-center gap-8 px-4"' + (hidden ? ' aria-hidden="true"' : '') + '>' + new Array(reps + 1).join(one) + '</div>';
+  }
+  function tickItems() {
+    return (Array.isArray(tick && tick.items) ? tick.items : []).filter(function (i) { return i && String(i.text || '').trim(); }).slice(0, 12);
+  }
+  function layoutTicker() {
+    if (!track) return;
+    var el = document.querySelector('.js-gift-prices');
+    if (el && el.textContent.trim()) giftLine = el.textContent.trim();
+    var items = tickItems();
+    var on = tick && tick.enabled === true && (items.length || (tick.showGiftPrices !== false && giftLine));
+    if (!on) {
+      if (replaced) {
+        track.innerHTML = origTrack; track.style.animationDuration = ''; replaced = false;
+        if (giftLine) document.querySelectorAll('.js-gift-prices').forEach(function (n) { n.textContent = giftLine; });
+      }
+      return;
+    }
+    var reps = 1;
+    track.innerHTML = halfHTML(items, reps, false) + halfHTML(items, reps, true);
+    replaced = true;
+    var w = track.firstElementChild.getBoundingClientRect().width;
+    if (w > 0 && w < window.innerWidth * 1.25) {
+      reps = Math.min(8, Math.ceil(window.innerWidth * 1.25 / w));
+      track.innerHTML = halfHTML(items, reps, false) + halfHTML(items, reps, true);
+      w = track.firstElementChild.getBoundingClientRect().width;
+    }
+    var pps = { slow: 36, normal: 60, fast: 100 }[tick.speed] || 60;
+    track.style.animationDuration = Math.max(10, w / pps) + 's';
+  }
+  var rt; window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(layoutTicker, 250); });
+  window.addEventListener('load', layoutTicker);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(layoutTicker);
+
+  var col = db.collection('siteSettings');
+  col.doc('saleBanner').onSnapshot(function (s) { sale = s.exists ? s.data() : null; renderSale(); },
+    function (e) { console.error('Geetech sale banner could not be loaded:', e); });
+  col.doc('announcements').onSnapshot(function (s) { tick = s.exists ? s.data() : null; layoutTicker(); reveal(); },
+    function (e) { console.error('Geetech announcements could not be loaded:', e); reveal(); });
+})();
+</script>
 </body>
 </html>
 
