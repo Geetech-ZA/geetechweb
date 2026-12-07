@@ -1680,7 +1680,7 @@
           ? "bg-[#16a34a] hover:bg-[#15803d] text-white"
           : "bg-amber-500 hover:bg-amber-400 text-zinc-950 font-bold";
 
-        return '<article class="bg-[#111114] ' + cardBorder + ' rounded-3xl overflow-hidden flex flex-col justify-between transition">' +
+        return '<article data-pid="' + PRODUCTS.indexOf(p) + '" class="cursor-pointer bg-[#111114] ' + cardBorder + ' rounded-3xl overflow-hidden flex flex-col justify-between transition">' +
           '<div>' +
             '<div class="relative ' + stageBg + ' border-b border-white/10 pt-11 pb-5 px-4">' +
               '<span class="absolute top-3.5 left-3.5 inline-flex items-center gap-1.5 bg-zinc-950/90 backdrop-blur-md border border-white/15 text-[11px] font-semibold text-zinc-100 px-2.5 py-1 rounded-full">' +
@@ -1712,6 +1712,7 @@
             (promoActive ? '<div class="text-sm text-zinc-500 line-through mt-1">' + (p.price || p.normalPrice || "") + '</div>' : '') +
             '<div class="font-display font-extrabold ' + (hasPrice ? "text-2xl sm:text-3xl text-white" : "text-xl text-amber-400") + ' mt-0.5">' + (hasPrice ? shownPrice : "Ask for price") + '</div>' +
             '<div class="mt-4 space-y-2">' +
+              '<button type="button" data-open-product class="block w-full text-center border border-amber-400/40 text-amber-300 hover:bg-amber-400/10 font-semibold py-2.5 rounded-xl text-xs sm:text-sm transition">View details</button>' +
               ((variantTotalStock !== undefined && variantTotalStock !== null) ? '<p data-stock-label class="text-xs mb-2 ' + (Number(initialVariantStock) > 0 ? 'text-emerald-300' : 'text-red-300') + '">' + (Number(initialVariantStock) > 0 ? (initialVariantStock + ' in stock') : 'Out of stock') + '</p>' : '') +
               (hasPrice && !(variantTotalStock !== undefined && variantTotalStock !== null && Number(initialVariantStock) < 1) ? '<button type="button" class="gt-add-cart block w-full text-center bg-amber-500 hover:bg-amber-400 text-zinc-950 font-bold py-3 rounded-xl text-xs sm:text-sm transition" data-model="' + p.model.replace(/"/g, '&quot;') + '" data-spec="' + p.spec.replace(/"/g, '&quot;') + '" data-price="' + (promoActive ? p.specialPrice : p.price) + '" data-image="' + (initialVariant&&initialVariant.img ? initialVariant.img : (p.img || '')) + '" data-variant-id="' + (initialVariant?catalogText(initialVariant.id):'') + '" data-colour="' + (initialVariant?catalogText(initialVariant.colour):'') + '" data-variant-stock="' + (initialVariant?Number(initialVariant.stockQty):'') + '">Add to Cart</button>' : (hasPrice ? '<button type="button" disabled class="gt-add-cart block w-full text-center bg-zinc-700 text-zinc-400 font-bold py-3 rounded-xl text-xs sm:text-sm cursor-not-allowed">Out of Stock</button>' : '')) +
               '<a href="' + waLink(msg) + '" target="_blank" rel="noopener" class="block w-full text-center bg-[#18181c] hover:bg-white/10 border border-white/15 text-white font-semibold py-2.5 rounded-xl text-xs sm:text-sm transition">' +
@@ -1792,6 +1793,152 @@
           }
         });
       }
+
+
+      // ===== PRODUCT DETAIL MODAL =====
+      var pmEl = document.getElementById("gtProductModal"), pmBody = document.getElementById("gtPmBody");
+      function pmNum(v) { return Number(String(v || "").replace(/[^0-9.]/g, "")) || 0; }
+      function pmMoney(n) { return "R" + Number(n || 0).toLocaleString("en-ZA"); }
+      function pmClose() {
+        if (!pmEl || pmEl.classList.contains("hidden")) return;
+        pmEl.classList.add("hidden");
+        document.body.style.overflow = "";
+      }
+      function openProductModal(p) {
+        if (!p || !pmEl) return;
+        var isIphone = (p.category || "iphones") === "iphones";
+        var isNew = p.cond === "brand-new";
+        var promo = Number(p.specialPrice) > 0;
+        var price = promo ? Number(p.specialPrice) : pmNum(p.price);
+        var was = promo ? pmNum(p.price || p.normalPrice) : 0;
+        var save = promo && was > price ? was - price : 0;
+        var pct = save ? Math.round(save / was * 100) : 0;
+        var condLabel = isIphone ? (isNew ? "Brand New Sealed" : "Pre-Owned Tested") : String(p.category || "Gadget").replace(/-/g, " ").replace(/\b\w/g, function (c) { return c.toUpperCase(); });
+        var dot = isNew ? "dot-sealed" : "dot-preowned";
+        var variants = Array.isArray(p.variants) ? p.variants : [];
+        var variant = variants.find(function (v) { return Number(v.stockQty) > 0; }) || variants[0] || null;
+        var images = (Array.isArray(p.images) ? p.images : []).filter(Boolean);
+        if (p.img && images.indexOf(p.img) < 0) images.unshift(p.img);
+        var fallbackIcon = isIphone ? phoneSVG(p.shape, p.c) : '<div class="text-7xl">' + (({airpods:"🎧",smartwatches:"⌚",speakers:"🔊",chargers:"🔌","power-banks":"🔋",gaming:"🎮"})[p.category] || "📦") + '</div>';
+        var storage = String(p.spec || "").split(" • ")[0];
+        var msg = price
+          ? "Hi Geetech ZA! I'd like the " + condLabel.toLowerCase() + " " + p.model + " (" + storage + ") at " + pmMoney(price) + (promo ? " special price" : "") + ". Is it still available?"
+          : "Hi Geetech ZA! I'm interested in the " + condLabel.toLowerCase() + " " + p.model + ". What storage sizes and colours do you have, and what is the price?";
+
+        var thumbs = images.length > 1 ? images.slice(0, 8).map(function (u, i) {
+          return '<button type="button" data-pm-thumb="' + catalogText(u) + '" class="shrink-0 w-16 h-16 sm:w-20 sm:h-20 rounded-xl bg-white p-1.5 border-2 ' + (i === 0 ? 'border-amber-400' : 'border-transparent') + '" aria-label="View photo ' + (i + 1) + '"><img src="' + catalogText(u) + '" alt="" class="w-full h-full object-contain"></button>';
+        }).join("") : "";
+
+        var swatches = variants.length ? '<div class="mt-8"><p class="font-display font-bold text-lg text-white">Colour. <span data-pm-colour class="text-zinc-400 font-semibold">' + catalogText(variant ? variant.colour : "") + '</span></p><div class="flex flex-wrap gap-3 mt-3">' +
+          variants.map(function (v) {
+            var ok = Number(v.stockQty) > 0, on = variant && v.id === variant.id;
+            return '<button type="button" data-pm-variant="' + catalogText(v.id) + '" ' + (ok ? '' : 'disabled') + ' title="' + catalogText(v.colour) + (ok ? '' : ' (sold out)') + '" aria-label="' + catalogText(v.colour) + '" class="w-11 h-11 rounded-full p-1 border-2 ' + (on ? 'border-amber-400' : 'border-white/15') + (ok ? '' : ' opacity-30 cursor-not-allowed') + '"><span class="block w-full h-full rounded-full border border-white/20" style="background:' + colourSwatch(v.colour) + '"></span></button>';
+          }).join("") + '</div><p class="text-xs text-zinc-500 mt-3">Sold-out colours are greyed out.</p></div>' : "";
+
+        var specs = (p.detailSpecs && p.detailSpecs.length ? '<div><p class="text-[11px] uppercase tracking-wider text-amber-300 font-bold mb-2">Detailed specifications</p><ul class="space-y-1.5 text-sm text-zinc-300">' + p.detailSpecs.map(function (x) { return '<li>• ' + x + '</li>'; }).join("") + '</ul></div>' : "") +
+          (p.conditionNotes ? '<div><p class="text-[11px] uppercase tracking-wider text-amber-300 font-bold mb-2">Condition notes</p><p class="text-sm text-zinc-300 leading-relaxed">' + p.conditionNotes + '</p></div>' : "") +
+          (p.points && p.points.length ? '<ul class="space-y-1.5 text-sm text-zinc-300">' + p.points.map(function (pt) { return '<li class="flex gap-2"><span class="text-amber-400 font-bold">✦</span><span>' + pt + '</span></li>'; }).join("") + '</ul>' : "");
+
+        pmBody.innerHTML =
+          '<nav class="text-xs text-zinc-500 mb-5"><button type="button" data-pm-close class="hover:text-amber-300">Shop</button> <span class="mx-1">/</span> ' + catalogText(condLabel) + ' <span class="mx-1">/</span> <span class="text-zinc-300">' + p.model + '</span></nav>' +
+          '<div class="grid lg:grid-cols-2 gap-8 lg:gap-12">' +
+            '<div>' +
+              '<div class="relative rounded-3xl bg-[radial-gradient(circle_at_50%_40%,_#ffffff_0%,_#e4e4e7_100%)] aspect-square flex items-center justify-center p-8 overflow-hidden">' +
+                (pct ? '<span class="absolute top-4 left-4 font-promo uppercase bg-zinc-950 text-amber-300 border border-amber-400/60 rounded-lg px-3 py-1.5 text-sm font-bold -rotate-3 shadow-lg">' + catalogText(p.specialLabel || "Special") + ' · Save ' + pmMoney(save) + '</span>' : '') +
+                '<img data-pm-main src="' + catalogText((variant && variant.img) || images[0] || p.img || "") + '" alt="' + catalogText(p.model) + '" class="max-h-full max-w-full object-contain mix-blend-multiply drop-shadow-xl">' +
+                '<div data-pm-fallback class="hidden">' + fallbackIcon + '</div>' +
+              '</div>' +
+              (thumbs ? '<div class="flex gap-3 mt-4 overflow-x-auto pb-1">' + thumbs + '</div>' : '') +
+            '</div>' +
+            '<div>' +
+              '<div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm"><span class="inline-flex items-center gap-2 font-semibold text-zinc-100"><span class="' + dot + '"></span>' + catalogText(condLabel) + '</span><span data-pm-stock class="font-semibold"></span></div>' +
+              '<h2 class="font-display font-extrabold text-3xl sm:text-5xl text-white leading-[1.05] mt-3 tracking-tight">' + p.model + '</h2>' +
+              '<p class="text-amber-400 font-semibold mt-2">' + p.spec + '</p>' +
+              '<div class="flex items-baseline gap-3 mt-5"><span class="font-display font-extrabold text-4xl text-white">' + (price ? pmMoney(price) : "Ask for price") + '</span>' + (was ? '<span class="text-lg text-zinc-500 line-through">' + pmMoney(was) + '</span>' : '') + '</div>' +
+              (pct ? '<div class="mt-6 rounded-2xl border border-amber-400/60 bg-gradient-to-br from-amber-500/10 to-transparent p-5"><p class="text-[11px] tracking-[0.18em] uppercase font-bold text-amber-300">' + catalogText(p.specialLabel || "Special price") + '</p><p class="font-promo uppercase text-3xl text-white mt-1">Save ' + pmMoney(save) + '</p><p class="text-sm text-zinc-300 mt-1">Was <span class="line-through">' + pmMoney(was) + '</span>. That is ' + pct + '% off.</p></div>' : '') +
+              (p.desc ? '<p class="text-zinc-400 leading-relaxed mt-6">' + p.desc + '</p>' : '') +
+              swatches +
+              '<div class="mt-8 space-y-3">' +
+                (price ? '<button type="button" data-pm-add class="gt-add-cart w-full bg-amber-500 hover:bg-amber-400 text-zinc-950 font-bold text-base py-4 rounded-full transition" data-model="' + String(p.model).replace(/"/g, "&quot;") + '" data-spec="' + String(p.spec).replace(/"/g, "&quot;") + '" data-price="' + price + '">Add to cart</button>' : '') +
+                '<a href="' + waLink(msg) + '" target="_blank" rel="noopener" class="block w-full text-center bg-[#16a34a] hover:bg-[#15803d] text-white font-bold py-3.5 rounded-full transition">' + (price ? "Ask on WhatsApp" : "Get price on WhatsApp") + '</a>' +
+                (p.yoco ? '<a href="' + p.yoco + '" target="_blank" rel="noopener" class="block w-full text-center bg-[#18181c] hover:bg-white/10 border border-white/15 text-white font-semibold py-3.5 rounded-full transition">Pay now via Yoco</a>' : '') +
+              '</div>' +
+              '<ul class="grid sm:grid-cols-2 gap-2 mt-6 text-sm text-zinc-300">' +
+                (isIphone && !isNew ? '<li class="rounded-xl bg-white/5 border border-white/10 px-4 py-3">✓ 30-point tested</li>' : '') +
+                '<li class="rounded-xl bg-white/5 border border-white/10 px-4 py-3">✓ Collect in Homelake, Randfontein</li>' +
+                '<li class="rounded-xl bg-white/5 border border-white/10 px-4 py-3">✓ Pay via FNB Instant EFT</li>' +
+                '<li class="rounded-xl bg-white/5 border border-white/10 px-4 py-3">✓ Reserve on WhatsApp</li>' +
+              '</ul>' +
+              (specs ? '<details class="mt-6 group border border-white/10 rounded-2xl bg-[#18181c]/70" open><summary class="cursor-pointer px-5 py-4 font-semibold text-white flex items-center justify-between"><span>Specs &amp; condition</span><span class="text-amber-400 group-open:rotate-180 transition-transform">▾</span></summary><div class="px-5 pb-5 pt-1 border-t border-white/10 space-y-4 pt-4">' + specs + '</div></details>' : '') +
+            '</div>' +
+          '</div>';
+
+        function applyVariant(v) {
+          variant = v;
+          var stock = v ? Number(v.stockQty || 0) : (p.stockQty === undefined || p.stockQty === null ? null : Number(p.stockQty));
+          var label = pmBody.querySelector("[data-pm-stock]"), add = pmBody.querySelector("[data-pm-add]");
+          if (label) {
+            if (stock === null) { label.textContent = ""; }
+            else if (stock < 1) { label.textContent = "Out of stock"; label.className = "font-semibold text-red-300"; }
+            else if (stock <= 3) { label.textContent = "Only " + stock + " left"; label.className = "font-semibold text-amber-300"; }
+            else { label.textContent = "In stock"; label.className = "font-semibold text-emerald-300"; }
+          }
+          if (add) {
+            var out = stock !== null && stock < 1;
+            add.dataset.variantId = v ? v.id : "";
+            add.dataset.colour = v ? v.colour : "";
+            add.dataset.variantStock = stock === null ? "" : String(stock);
+            add.dataset.image = (v && v.img) || p.img || "";
+            add.disabled = out;
+            add.textContent = out ? "Out of stock" : "Add to cart";
+            add.classList.toggle("bg-amber-500", !out);
+            add.classList.toggle("bg-zinc-700", out);
+            add.classList.toggle("text-zinc-400", out);
+            add.classList.toggle("cursor-not-allowed", out);
+          }
+          var c = pmBody.querySelector("[data-pm-colour]"); if (c && v) c.textContent = v.colour;
+        }
+        applyVariant(variant);
+
+        var main = pmBody.querySelector("[data-pm-main]"), fb = pmBody.querySelector("[data-pm-fallback]");
+        function showImg(src) { if (!main) return; if (!src) { main.classList.add("hidden"); fb.classList.remove("hidden"); return; } main.classList.remove("hidden"); fb.classList.add("hidden"); main.src = src; }
+        if (main) {
+          main.addEventListener("error", function () { main.classList.add("hidden"); fb.classList.remove("hidden"); });
+          if (!main.getAttribute("src")) showImg("");
+        }
+        pmBody.querySelectorAll("[data-pm-thumb]").forEach(function (t) {
+          t.addEventListener("click", function () {
+            showImg(t.getAttribute("data-pm-thumb"));
+            pmBody.querySelectorAll("[data-pm-thumb]").forEach(function (o) { o.classList.toggle("border-amber-400", o === t); o.classList.toggle("border-transparent", o !== t); });
+          });
+        });
+        pmBody.querySelectorAll("[data-pm-variant]").forEach(function (b) {
+          b.addEventListener("click", function () {
+            var v = variants.find(function (x) { return x.id === b.getAttribute("data-pm-variant"); });
+            if (!v) return;
+            pmBody.querySelectorAll("[data-pm-variant]").forEach(function (o) { o.classList.toggle("border-amber-400", o === b); o.classList.toggle("border-white/15", o !== b); });
+            applyVariant(v);
+            if (v.img) showImg(v.img);
+          });
+        });
+        pmEl.classList.remove("hidden");
+        pmEl.scrollTop = 0;
+        document.body.style.overflow = "hidden";
+      }
+      if (catalogGrid) {
+        catalogGrid.addEventListener("click", function (e) {
+          var art = e.target.closest("article[data-pid]");
+          if (!art) return;
+          var viaButton = e.target.closest("[data-open-product]");
+          if (!viaButton && e.target.closest("a, button, details, summary, [data-gallery-thumb], [data-colour-choice]")) return;
+          openProductModal(PRODUCTS[Number(art.getAttribute("data-pid"))]);
+        });
+      }
+      if (pmEl) {
+        pmEl.addEventListener("click", function (e) { if (e.target === pmEl || e.target.closest("[data-pm-close]")) pmClose(); });
+        document.addEventListener("keydown", function (e) { if (e.key === "Escape") pmClose(); });
+      }
+      // ===== END PRODUCT DETAIL MODAL =====
 
       function setCatalogCondition(cond) {
         currentCondition = cond;
@@ -2402,6 +2549,17 @@ function gtSaleHTML(c,cd){
     function (e) { console.error('Geetech announcements could not be loaded:', e); reveal(); });
 })();
 </script>
+
+  <!-- PRODUCT DETAIL MODAL -->
+  <div id="gtProductModal" role="dialog" aria-modal="true" aria-label="Product details" class="hidden fixed inset-0 z-[70] bg-[#09090b] overflow-y-auto">
+    <div class="sticky top-0 z-10 bg-[#09090b]/90 backdrop-blur border-b border-white/10">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between">
+        <button type="button" data-pm-close class="text-sm font-semibold text-zinc-200 hover:text-amber-300">← Back to shop</button>
+        <button type="button" data-pm-close aria-label="Close" class="w-9 h-9 rounded-xl bg-white/5 text-white text-xl">&times;</button>
+      </div>
+    </div>
+    <div id="gtPmBody" class="max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-10 pb-24"></div>
+  </div>
 </body>
 </html>
 
